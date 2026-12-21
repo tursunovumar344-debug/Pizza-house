@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza House</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#191919;background:#fff}
+header{position:sticky;top:0;background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;z-index:10}
+.logo{font-size:24px;font-weight:900;color:#d92332}
+nav{display:flex;gap:20px}
+nav a{color:#222;text-decoration:none;font-size:14px}
+button{border:0;border-radius:8px;padding:12px 17px;background:#d92332;color:white;cursor:pointer;font-weight:bold}
+.hero{padding:75px 9%;background:#fff5f3;display:flex;align-items:center;justify-content:space-between;min-height:400px}
+.hero h1{font-size:52px;max-width:550px;line-height:1.15;margin:20px 0}
+.hero h1 span{color:#d92332}
+.hero p{color:#666;line-height:1.7;margin-bottom:22px}
+.hero-icon{font-size:140px}
+section{padding:55px 8%}
+h2{font-size:29px;margin-bottom:25px}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.category{padding:20px;text-align:center;border:1px solid #eee;border-radius:12px;cursor:pointer}
+.category.active,.category:hover{background:#fff5f3;border-color:#d92332}
+.category div{font-size:32px;margin-bottom:10px}
+.product{border:1px solid #eee;border-radius:13px;overflow:hidden}
+.product-img{height:160px;background:#fff3ef;display:flex;align-items:center;justify-content:center;font-size:60px}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:15px}
+.product-info p{color:#888;font-size:13px;margin:10px 0}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{color:#d92332;font-weight:bold}
+.search{padding:13px;width:100%;max-width:400px;border:1px solid #ddd;border-radius:8px;margin-bottom:22px}
+.promo,.news{background:#fff5f3;padding:22px;border-radius:12px;margin-bottom:12px}
+.promo p,.news p{color:#666;line-height:1.6;margin-top:8px}
+footer{background:#191919;color:white;padding:40px 8%}
+footer p{color:#ccc;margin:12px 0}
+footer a{color:white;text-decoration:none}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.contact-links a{background:#333;padding:10px 14px;border-radius:7px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal-box{position:relative;background:white;padding:25px;border-radius:13px;width:100%;max-width:500px;max-height:90vh;overflow:auto}
+.close{position:absolute;right:12px;top:12px;background:#eee;color:#222;padding:7px 12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;margin:8px 0 15px;font:inherit}
+textarea{min-height:80px}
+label{font-size:13px;font-weight:bold}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.tabs button{background:#eee;color:#222;font-size:12px}
+.tabs button.active{background:#d92332;color:white}
+.tab{display:none}
+.tab.active{display:block}
+.admin-item{border:1px solid #eee;padding:12px;border-radius:8px;margin:10px 0}
+.admin-item small{display:block;color:#888;margin:7px 0}
+.secondary{background:#444}
+.danger{background:#777}
+.notice{background:#fff4d8;color:#765300;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:20px}
+.checkbox{display:flex;align-items:center;gap:8px;margin:10px 0 18px}
+.checkbox input{width:auto;margin:0}
+@media(max-width:700px){
+header{flex-wrap:wrap;gap:12px}
+nav{order:3;width:100%;overflow:auto}
+nav a{white-space:nowrap}
+.hero{flex-direction:column;text-align:center;padding:50px 7%}
+.hero h1{font-size:37px}
+.hero-icon{font-size:100px;margin-top:20px}
+section{padding:40px 6%}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-img{height:125px}
+.product-info{padding:11px}
+.product-info h3{font-size:15px}
+.product-bottom{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PIZZA HOUSE.</div>
+<nav>
+<a href="#home">Bosh sahifa</a>
+<a href="#categories">Kategoriyalar</a>
+<a href="#menu">Menyu</a>
+<a href="#promotions">Aksiyalar</a>
+<a href="#about">Biz haqimizda</a>
+</nav>
+<button onclick="openAdmin()">Admin</button>
+</header>
+
+<section class="hero" id="home">
+<div>
+<p style="color:#d92332;font-weight:bold;letter-spacing:3px">PIZZA HOUSE</p>
+<h1>Har bir luqmada <span>alohida ta'm.</span></h1>
+<p>Sevimli taomlaringizni tanlang. Pizza House menyusi bilan tanishing.</p>
+<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menyuni ko'rish</button>
+</div>
+<div class="hero-icon">🍕</div>
+</section>
+
+<section id="categories">
+<h2>Kategoriyalar</h2>
+<div class="categories" id="categoriesList"></div>
+</section>
+
+<section id="menu">
+<h2>Bizning menyu</h2>
+<input class="search" id="search" placeholder="Taom qidirish..." oninput="renderMenu()">
+<div class="products" id="productsList"></div>
+</section>
+
+<section id="promotions">
+<h2>Maxsus takliflar</h2>
+<div id="promotionsList"></div>
+</section>
+
+<section id="news">
+<h2>Yangiliklar</h2>
+<div id="newsList"></div>
+</section>
+
+<section id="about">
+<h2>Biz haqimizda</h2>
+<p style="color:#666;line-height:1.8;max-width:700px">Pizza House — mazali taomlar va yoqimli muhit. Bizning menyumiz bilan tanishing va o'zingizga yoqqan taomni tanlang.</p>
+</section>
+
+<footer>
+<h2>Pizza House.</h2>
+<p>Telefon: <a id="footerPhone" href="#">Raqam kiritilmagan</a></p>
+<p id="footerAddress"></p>
+<div class="contact-links" id="contactLinks"></div>
+<p style="margin-top:25px;font-size:12px">© <span id="year"></span> Pizza House</p>
+</footer>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('loginModal')">×</button>
+<h2>Admin panel</h2>
+<label>Maxsus kod</label>
+<input type="password" id="adminPassword" placeholder="Kodni kiriting">
+<button onclick="loginAdmin()">Kirish</button>
+</div>
+</div>
+
+<div class="modal" id="adminModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('adminModal')">×</button>
+<h2>Boshqaruv paneli</h2>
+<div class="tabs">
+<button class="active" onclick="showTab('menuTab',this)">Menyu</button>
+<button onclick="showTab('promoTab',this)">Aksiyalar</button>
+<button onclick="showTab('newsTab',this)">Yangiliklar</button>
+<button onclick="showTab('contactTab',this)">Aloqa</button>
+</div>
+
+<div class="tab active" id="menuTab">
+<button onclick="newProduct()">+ Taom qo'shish</button>
+<div id="adminProducts"></div>
+</div>
+
+<div class="tab" id="promoTab">
+<button onclick="newPromo()">+ Aksiya qo'shish</button>
+<div id="adminPromos"></div>
+</div>
+
+<div class="tab" id="newsTab">
+<button onclick="newNews()">+ Yangilik qo'shish</button>
+<div id="adminNews"></div>
+</div>
+
+<div class="tab" id="contactTab">
+<h3>Aloqa sozlamalari</h3>
+<label>Telefon raqami</label>
+<input id="settingPhone" placeholder="+998901234567">
+<label>Telegram havolasi</label>
+<input id="settingTelegram" placeholder="https://t.me/username">
+<label>Instagram havolasi</label>
+<input id="settingInstagram" placeholder="https://instagram.com/username">
+<label>Restoran manzili</label>
+<input id="settingAddress" placeholder="Manzil">
+<button onclick="saveContact()">Sozlamalarni saqlash</button>
+</div>
+
+<div class="notice">Bu demo versiya. Ma'lumotlar faqat shu brauzerda saqlanadi. Barcha qurilmalarda ishlashi uchun keyinchalik umumiy ma'lumotlar bazasi ulanishi kerak.</div>
+</div>
+</div>
+
+<div class="modal" id="productModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('productModal')">×</button>
+<h2>Taom ma'lumotlari</h2>
+<input type="hidden" id="productId">
+<label>Taom nomi</label>
+<input id="productName" placeholder="Taom nomi">
+<label>Kategoriya</label>
+<select id="productCategory">
+<option>Pizza</option><option>Lavash</option><option>Burger</option><option>Salatlar</option><option>Gazaklar</option><option>Ichimliklar</option>
+</select>
+<label>Tavsif</label>
+<textarea id="productDescription"></textarea>
+<label>Narxi</label>
+<input type="number" id="productPrice" placeholder="Narxi">
+<label>Rasm havolasi</label>
+<input id="productImage" placeholder="https://...">
+<label>O'lchamlar (har birini yangi qatorda)</label>
+<textarea id="productSizes" placeholder="Kichik:45000&#10;O'rta:65000&#10;Katta:85000"></textarea>
+<button onclick="saveProduct()">Saqlash</button>
+</div>
+</div>
+
+<div class="modal" id="promoModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('promoModal')">×</button>
+<h2>Yangi aksiya</h2>
+<label>Aksiya nomi</label>
+<input id="promoTitle">
+<label>Aksiya haqida</label>
+<textarea id="promoDescription"></textarea>
+<label class="checkbox"><input type="checkbox" id="promoVisible" checked> Bosh sahifada ko'rsatish</label>
+<button onclick="savePromo()">Saqlash</button>
+</div>
+</div>
+
+<div class="modal" id="newsModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('newsModal')">×</button>
+<h2>Yangi yangilik</h2>
+<label>Yangilik nomi</label>
+<input id="newsTitle">
+<label>Yangilik matni</label>
+<textarea id="newsDescription"></textarea>
+<label class="checkbox"><input type="checkbox" id="newsVisible" checked> Bosh sahifada ko'rsatish</label>
+<button onclick="saveNews()">Saqlash</button>
+</div>
+</div>
+
+<div class="modal" id="detailModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('detailModal')">×</button>
+<div id="detailContent"></div>
+</div>
+</div>
+
+<script>
+const ADMIN_PIN = "2468";
+
+const defaultProducts = [
+{id:1,name:"Margarita",category:"Pizza",description:"Pishloq va pomidor sousi.",price:45000,image:"",sizes:[{name:"Kichik",price:45000},{name:"O'rta",price:65000},{name:"Katta",price:85000}]},
+{id:2,name:"Pepperoni",category:"Pizza",description:"Pepperoni va pishloqli pizza.",price:55000,image:"",sizes:[{name:"Kichik",price:55000},{name:"O'rta",price:75000},{name:"Katta",price:95000}]},
+{id:3,name:"Chicken Pizza",category:"Pizza",description:"Tovuq go'shti va pishloq.",price:50000,image:"",sizes:[]},
+{id:4,name:"Lavash",category:"Lavash",description:"Go'sht va sabzavotli lavash.",price:30000,image:"",sizes:[]},
+{id:5,name:"Gamburger",category:"Burger",description:"Kotlet va maxsus sous.",price:35000,image:"",sizes:[]},
+{id:6,name:"Sezar salati",category:"Salatlar",description:"Tovuq go'shtli salat.",price:30000,image:"",sizes:[]},
+{id:7,name:"Kartoshka fri",category:"Gazaklar",description:"Qarsildoq kartoshka.",price:18000,image:"",sizes:[]},
+{id:8,name:"Coca-Cola",category:"Ichimliklar",description:"Sovuq ichimlik.",price:10000,image:"",sizes:[]}
+];
+
+const categories = [
+{name:"Barchasi",icon:"🍽️"},
+{name:"Pizza",icon:"🍕"},
+{name:"Lavash",icon:"🌯"},
+{name:"Burger",icon:"🍔"},
+{name:"Salatlar",icon:"🥗"},
+{name:"Gazaklar",icon:"🍟"},
+{name:"Ichimliklar",icon:"🥤"}
+];
+
+function loadData(key,fallback){
+try{
+const saved=localStorage.getItem(key);
+return saved?JSON.parse(saved):fallback;
+}catch(error){return fallback;}
+}
+
+let products=loadData("pizza_products",defaultProducts);
+let promos=loadData("pizza_promos",[]);
+let news=loadData("pizza_news",[]);
+let contacts=loadData("pizza_contacts",{phone:"",telegram:"",instagram:"",address:""});
+let selectedCategory="Barchasi";
+
+function saveAll(){
+localStorage.setItem("pizza_products",JSON.stringify(products));
+localStorage.setItem("pizza_promos",JSON.stringify(promos));
+localStorage.setItem("pizza_news",JSON.stringify(news));
+localStorage.setItem("pizza_contacts",JSON.stringify(contacts));
+}
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
+});
+}
+
+function money(value){
+return Number(value||0).toLocaleString("uz-UZ")+" so'm";
+}
+
+function validUrl(value){
+try{
+const u=new URL(value);
+return u.protocol==="https:"||u.protocol==="http:";
+}catch(e){return false;}
+}
+
+function openModal(id){document.getElementById(id).style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+modal.addEventListener("click",e=>{
+if(e.target===modal)modal.style.display="none";
+});
+});
+
+function openAdmin(){
+document.getElementById("adminPassword").value="";
+openModal("loginModal");
+}
+
+function loginAdmin(){
+if(document.getElementById("adminPassword").value===ADMIN_PIN){
+closeModal("loginModal");
+openModal("adminModal");
+renderAdmin();
+loadContactSettings();
+}else{
+alert("Kod noto'g'ri!");
+}
+}
+
+function showTab(id,button){
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+button.classList.add("active");
+}
+
+function renderCategories(){
+document.getElementById("categoriesList").innerHTML=categories.map(c=>`
+<div class="category ${selectedCategory===c.name?"active":""}" onclick="selectCategory('${c.name}')">
+<div>${c.icon}</div><strong>${c.name}</strong>
+</div>`).join("");
+}
+
+function selectCategory(name){
+selectedCategory=name;
+renderCategories();
+renderMenu();
+document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+function renderMenu(){
+const search=document.getElementById("search").value.toLowerCase().trim();
+const filtered=products.filter(p=>
+(selectedCategory==="Barchasi"||p.category===selectedCategory)&&
+p.name.toLowerCase().includes(search)
+);
+
+const box=document.getElementById("productsList");
+
+if(!filtered.length){
+box.innerHTML='<p class="empty-message">Taom topilmadi.</p>';
+return;
+}
+
+box.innerHTML=filtered.map(p=>`
+<div class="product">
+<div class="product-img">
+${p.image&&validUrl(p.image)?`<img src="${safe(p.image)}" alt="${safe(p.name)}">`:"🍽️"}
+</div>
+<div class="product-info">
+<h3>${safe(p.name)}</h3>
+<p>${safe(p.description)}</p>
+<div class="product-bottom">
+<strong class="price">${money(p.price)}</strong>
+<button class="secondary" onclick="showDetails(${p.id})">Batafsil</button>
+</div>
+</div>
+</div>`).join("");
+}
+
+function showDetails(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+
+let sizes="";
+if(p.sizes&&p.sizes.length){
+sizes=p.sizes.map(s=>`
+<div style="padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between">
+<span>${safe(s.name)}</span><strong class="price">${money(s.price)}</strong>
+</div>`).join("");
+}
+
+document.getElementById("detailContent").innerHTML=`
+<h2>${safe(p.name)}</h2>
+<p style="color:#777;margin:15px 0">${safe(p.description)}</p>
+<strong class="price">${money(p.price)}</strong>
+<div style="margin-top:20px">${sizes}</div>`;
+openModal("detailModal");
+}
+
+function renderAdmin(){
+renderAdminProducts();
+renderAdminPromos();
+renderAdminNews();
+}
+
+function renderAdminProducts(){
+document.getElementById("adminProducts").innerHTML=products.map(p=>`
+<div class="admin-item">
+<strong>${safe(p.name)}</strong>
+<small>${safe(p.category)} — ${money(p.price)}</small>
+<button class="secondary" onclick="editProduct(${p.id})">Tahrirlash</button>
+<button class="danger" onclick="deleteProduct(${p.id})">O'chirish</button>
+</div>`).join("");
+}
+
+function newProduct(){
+document.getElementById("productId").value="";
+document.getElementById("productName").value="";
+document.getElementById("productCategory").value="Pizza";
+document.getElementById("productDescription").value="";
+document.getElementById("productPrice").value="";
+document.getElementById("productImage").value="";
+document.getElementById("productSizes").value="";
+openModal("productModal");
+}
+
+function editProduct(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+document.getElementById("productId").value=p.id;
+document.getElementById("productName").value=p.name;
+document.getElementById("productCategory").value=p.category;
+document.getElementById("productDescription").value=p.description;
+document.getElementById("productPrice").value=p.price;
+document.getElementById("productImage").value=p.image||"";
+document.getElementById("productSizes").value=(p.sizes||[]).map(s=>s.name+":"+s.price).join("\n");
+openModal("productModal");
+}
+
+function saveProduct(){
+const id=document.getElementById("productId").value;
+const name=document.getElementById("productName").value.trim();
+const category=document.getElementById("productCategory").value;
+const description=document.getElementById("productDescription").value.trim();
+const price=Number(document.getElementById("productPrice").value);
+const image=document.getElementById("productImage").value.trim();
+const sizeText=document.getElementById("productSizes").value.trim();
+
+if(!name||!Number.isFinite(price)||price<=0){
+alert("Taom nomi va narxini to'g'ri kiriting.");
+return;
+}
+
+const sizes=sizeText?sizeText.split("\n").map(line=>{
+const parts=line.split(":");
+return {name:parts[0].trim(),price:Number(parts[1])};
+}).filter(s=>s.name&&Number.isFinite(s.price)&&s.price>0):[];
+
+if(image&&!validUrl(image)){
+alert("Rasm havolasi noto'g'ri.");
+return;
+}
+
+const item={id:id?Number(id):Date.now(),name,category,description,price,image,sizes};
+
+if(id){
+const index=products.findIndex(p=>p.id===Number(id));
+if(index!==-1)products[index]=item;
+}else{
+products.push(item);
+}
+
+saveAll();
+closeModal("productModal");
+renderMenu();
+renderAdminProducts();
+}
+
+function deleteProduct(id){
+if(!confirm("Taomni o'chirasizmi?"))return;
+products=products.filter(p=>p.id!==id);
+saveAll();
+renderMenu();
+renderAdminProducts();
+}
+
+function newPromo(){
+document.getElementById("promoTitle").value="";
+document.getElementById("promoDescription").value="";
+document.getElementById("promoVisible").checked=true;
+openModal("promoModal");
+}
+
+function savePromo(){
+const title=document.getElementById("promoTitle").value.trim();
+const description=document.getElementById("promoDescription").value.trim();
+if(!title||!description){alert("Barcha ma'lumotlarni kiriting.");return;}
+promos.push({id:Date.now(),title,description,showHome:document.getElementById("promoVisible").checked});
+saveAll();
+closeModal("promoModal");
+renderPromos();
+renderAdminPromos();
+}
+
+function renderPromos(){
+const visible=promos.filter(p=>p.showHome);
+document.getElementById("promotionsList").innerHTML=visible.length?visible.map(p=>`
+<div class="promo">
+<strong style="color:#d92332">MAXSUS TAKLIF</strong>
+<h3 style="margin-top:10px">${safe(p.title)}</h3>
+<p>${safe(p.description)}</p>
+</div>`).join(""):'<p class="empty-message">Hozircha aksiyalar yo‘q.</p>';
+}
+
+function renderAdminPromos(){
+document.getElementById("adminPromos").innerHTML=promos.map(p=>`
+<div class="admin-item">
+<strong>${safe(p.title)}</strong>
+<small>${p.showHome?"Bosh sahifada ko'rinadi":"Yashirilgan"}</small>
+<button class="secondary" onclick="togglePromo(${p.id})">${p.showHome?"Yashirish":"Ko'rsatish"}</button>
+<button class="danger" onclick="deletePromo(${p.id})">O'chirish</button>
+</div>`).join("");
+}
+
+function togglePromo(id){
+const p=promos.find(x=>x.id===id);
+if(!p)return;
+p.showHome=!p.showHome;
+saveAll();
+renderPromos();
+renderAdminPromos();
+}
+
+function deletePromo(id){
+if(!confirm("Aksiyani o'chirasizmi?"))return;
+promos=promos.filter(p=>p.id!==id);
+saveAll();
+renderPromos();
+renderAdminPromos();
+}
+
+function newNews(){
+document.getElementById("newsTitle").value="";
+document.getElementById("newsDescription").value="";
+document.getElementById("newsVisible").checked=true;
+openModal("newsModal");
+}
+
+function saveNews(){
+const title=document.getElementById("newsTitle").value.trim();
+const description=document.getElementById("newsDescription").value.trim();
+if(!title||!description){alert("Yangilik ma'lumotlarini kiriting.");return;}
+news.push({id:Date.now(),title,description,showHome:document.getElementById("newsVisible").checked});
+saveAll();
+closeModal("newsModal");
+renderNews();
+renderAdminNews();
+}
+
+function renderNews(){
+const visible=news.filter(n=>n.showHome);
+document.getElementById("newsList").innerHTML=visible.length?visible.map(n=>`
+<div class="news">
+<h3>${safe(n.title)}</h3>
+<p>${safe(n.description)}</p>
+</div>`).join(""):'<p class="empty-message">Hozircha yangiliklar yo‘q.</p>';
+}
+
+function renderAdminNews(){
+document.getElementById("adminNews").innerHTML=news.map(n=>`
+<div class="admin-item">
+<strong>${safe(n.title)}</strong>
+<small>${n.showHome?"Bosh sahifada ko'rinadi":"Yashirilgan"}</small>
+<button class="secondary" onclick="toggleNews(${n.id})">${n.showHome?"Yashirish":"Ko'rsatish"}</button>
+<button class="danger" onclick="deleteNews(${n.id})">O'chirish</button>
+</div>`).join("");
+}
+
+function toggleNews(id){
+const n=news.find(x=>x.id===id);
+if(!n)return;
+n.showHome=!n.showHome;
+saveAll();
+renderNews();
+renderAdminNews();
+}
+
+function deleteNews(id){
+if(!confirm("Yangilikni o'chirasizmi?"))return;
+news=news.filter(n=>n.id!==id);
+saveAll();
+renderNews();
+renderAdminNews();
+}
+
+/* ALOQA SOZLAMALARI */
+
+function loadContactSettings(){
+document.getElementById("settingPhone").value=contacts.phone||"";
+document.getElementById("settingTelegram").value=contacts.telegram||"";
+document.getElementById("settingInstagram").value=contacts.instagram||"";
+document.getElementById("settingAddress").value=contacts.address||"";
+}
+
+function saveContact(){
+const phone=document.getElementById("settingPhone").value.trim();
+const telegram=document.getElementById("settingTelegram").value.trim();
+const instagram=document.getElementById("settingInstagram").value.trim();
+const address=document.getElementById("settingAddress").value.trim();
+
+if(telegram&&!validUrl(telegram)){
+alert("Telegram havolasi noto'g'ri.");
+return;
+}
+
+if(instagram&&!validUrl(instagram)){
+alert("Instagram havolasi noto'g'ri.");
+return;
+}
+
+contacts={phone,telegram,instagram,address};
+saveAll();
+renderContacts();
+alert("Aloqa ma'lumotlari saqlandi.");
+}
+
+function renderContacts(){
+const phone=document.getElementById("footerPhone");
+
+if(contacts.phone){
+phone.textContent=contacts.phone;
+phone.href="tel:"+contacts.phone.replace(/[^\d+]/g,"");
+}else{
+phone.textContent="Raqam kiritilmagan";
+phone.removeAttribute("href");
+}
+
+document.getElementById("footerAddress").textContent=contacts.address||"";
+
+let links="";
+if(contacts.telegram){
+links+=`<a href="${safe(contacts.telegram)}" target="_blank" rel="noopener">Telegram</a>`;
+}
+if(contacts.instagram){
+links+=`<a href="${safe(contacts.instagram)}" target="_blank" rel="noopener">Instagram</a>`;
+}
+document.getElementById("contactLinks").innerHTML=links;
+}
+
+/* SAYTNI ISHGA TUSHIRISH */
+
+function renderAll(){
+renderCategories();
+renderMenu();
+renderPromos();
+renderNews();
+renderContacts();
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderAll();
+</script>
+
+</body>
+</html>
