@@ -4,1103 +4,498 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>Pizza House | Mazali lahzalar</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>Pizza House | Menu</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
 :root{
-  --bg:#080808;
-  --card:#111;
-  --red:#e50920;
-  --white:#fff;
-  --muted:#b8b8b8;
-  --border:#303030;
+  --red:#d92828;
+  --dark:#171717;
+  --muted:#777;
+  --bg:#fff;
+  --soft:#f7f5f2;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-img{display:block;width:100%;object-fit:cover}
-.container{width:min(1180px,90%);margin:auto}
-
-/* BACKGROUND DECOR */
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  opacity:.12;
-  background-image:
-  url("https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=300&q=30");
-  background-size:300px;
-  background-repeat:repeat;
-  filter:grayscale(1);
-}
-
-/* HEADER */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--bg)}
+button,input,select{font:inherit}
+button{cursor:pointer}
 header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(5,5,5,.94);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid #ffffff12;
+  position:sticky;top:0;z-index:10;background:#ffffffed;
+  backdrop-filter:blur(15px);border-bottom:1px solid #eee;
 }
-.navbar{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.nav{
+  max-width:1200px;margin:auto;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-.logo{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  font-size:22px;
-  font-weight:800;
-  line-height:1;
-  letter-spacing:-1px;
-}
-.logo-icon{font-size:34px}
-.logo span{display:block;color:var(--red)}
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:32px;
-}
-.nav-links a{
-  font-size:12px;
-  font-weight:700;
-  position:relative;
-  transition:.25s;
-}
-.nav-links a:hover{color:var(--red)}
-.nav-links a:after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:-9px;
-  height:2px;
-  width:0;
-  background:var(--red);
-  transition:.25s;
-}
-.nav-links a:hover:after{width:100%}
-.order-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  background:var(--red);
-  color:white;
-  border-radius:30px;
-  padding:13px 22px;
-  font-size:12px;
-  font-weight:800;
-  transition:.25s;
-  border:0;
-}
-.order-btn:hover{
-  background:#ff2038;
-  transform:translateY(-2px);
-  box-shadow:0 8px 25px #e5092040;
-}
-.menu-toggle{
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:25px;
-}
-
-/* HERO */
+.logo{font-size:22px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav a{color:#333;text-decoration:none;font-size:14px;font-weight:600}
+.admin-open{border:0;background:#171717;color:white;padding:10px 15px;border-radius:30px;font-size:12px}
 .hero{
-  min-height:450px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-  background:
-  linear-gradient(90deg,#050505 0%,#050505 24%,rgba(5,5,5,.83) 39%,rgba(5,5,5,.08) 100%),
-  url("https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1800&q=95");
-  background-size:cover;
-  background-position:center;
+  max-width:1200px;margin:auto;padding:75px 5% 65px;
+  display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;
 }
-.hero-content{
-  width:50%;
-  padding:65px 0 85px;
-  position:relative;
-  z-index:2;
-}
+.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
 .hero h1{
-  font-size:clamp(39px,5vw,61px);
-  line-height:1.08;
-  font-weight:800;
-  letter-spacing:-2px;
-  margin-bottom:17px;
+  font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,76px);
+  line-height:1.05;margin:18px 0;
 }
 .hero h1 span{color:var(--red)}
-.hero p{
-  max-width:410px;
-  font-size:16px;
-  line-height:1.7;
-  color:#e0e0e0;
-  margin-bottom:25px;
+.hero p{color:#777;max-width:470px;line-height:1.8;font-size:15px}
+.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px}
+.primary-btn{background:var(--red);color:white}
+.secondary-btn{border:1px solid #ddd;color:#222}
+.hero-art{
+  min-height:330px;border-radius:28px;background:
+  radial-gradient(circle at 70% 30%,#ffb2a4 0 9%,transparent 10%),
+  radial-gradient(circle at 30% 70%,#e7a75c 0 12%,transparent 13%),
+  linear-gradient(135deg,#351a12,#8e3523 55%,#e0a35b);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:0 25px 55px #501b1725;
 }
-.hero-actions{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  flex-wrap:wrap;
+.hero-art div{text-align:center;color:white}
+.hero-art strong{display:block;font-size:clamp(55px,8vw,95px);line-height:1}
+.hero-art span{font-size:13px;letter-spacing:5px}
+.section{max-width:1200px;margin:auto;padding:35px 5% 75px}
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:38px}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:8px}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.category-btn{
+  border:1px solid #e8e8e8;background:white;border-radius:30px;
+  padding:11px 20px;font-size:13px;font-weight:700;color:#555;
+  transition:.2s;
 }
-.video-link{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:12px;
-  font-weight:700;
+.category-btn.active,.category-btn:hover{background:var(--red);color:white;border-color:var(--red)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.food-card{
+  border:1px solid #eee;border-radius:19px;padding:22px;
+  background:white;transition:.25s;display:flex;flex-direction:column;
 }
-.play{
-  width:42px;
-  height:42px;
-  border:1px solid var(--red);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:white;
+.food-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0000000d}
+.food-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.food-card h3{font-size:17px;font-weight:800}
+.food-category{font-size:10px;color:var(--red);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px}
+.food-desc{color:#888;font-size:12px;line-height:1.6;margin:10px 0 15px}
+.food-price{font-weight:800;font-size:20px;margin-top:auto}
+.food-price small{font-size:11px;color:#888;font-weight:500}
+.sizes{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.size-chip{background:var(--soft);border-radius:8px;padding:7px 9px;font-size:11px;color:#555}
+.size-chip b{color:#222}
+.order-btn{
+  display:block;text-align:center;background:#171717;color:white;
+  padding:11px;border-radius:10px;text-decoration:none;font-size:12px;
+  font-weight:700;margin-top:17px;
 }
-.hero-features{
-  position:absolute;
-  bottom:22px;
-  left:5%;
-  right:5%;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  z-index:3;
-  max-width:800px;
-}
-.hero-feature{
-  text-align:center;
-  border-right:1px solid #ffffff20;
-  padding:5px 10px;
-}
-.hero-feature:last-child{border:0}
-.hero-feature .symbol{
-  font-size:23px;
-  display:block;
-  margin-bottom:5px;
-}
-.hero-feature strong{font-size:11px}
-
-/* SECTION TITLES */
-.section-title{
-  text-align:center;
-  margin-bottom:25px;
-}
-.title-line{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:15px;
-}
-.title-line:before,.title-line:after{
-  content:"";
-  height:2px;
-  width:65px;
-  background:var(--red);
-}
-.section-title h2{
-  font-size:25px;
-  font-weight:800;
-}
-.section-title p{
-  color:#ccc;
-  font-size:12px;
-  margin-top:6px;
-}
-
-/* CATEGORIES */
-.categories-section{padding:34px 0 20px}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:17px;
-}
-.category{
-  border:1px solid var(--border);
-  background:#101010;
-  border-radius:12px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.3s;
-}
-.category:hover,.category.active{
-  border-color:var(--red);
-  transform:translateY(-5px);
-  box-shadow:0 8px 25px #e5092020;
-}
-.category img{
-  height:112px;
-  transition:.4s;
-}
-.category:hover img{transform:scale(1.07)}
-.category h3{
-  text-align:center;
-  padding:11px 4px;
-  font-size:12px;
-}
-
-/* MENU */
-.menu-section{padding:26px 0 40px}
-.filters{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:22px 0;
-}
-.filter{
-  border:1px solid #393939;
-  background:#111;
-  color:#ddd;
-  padding:10px 17px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:700;
-  transition:.25s;
-}
-.filter:hover,.filter.active{
-  background:var(--red);
-  border-color:var(--red);
-  color:white;
-}
-.search{
-  display:block;
-  width:min(380px,100%);
-  margin:0 auto 25px;
-  background:#111;
-  border:1px solid #383838;
-  color:white;
-  padding:13px 17px;
-  border-radius:30px;
-  outline:none;
-}
-.search:focus{border-color:var(--red)}
-.products{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.product{
-  border:1px solid #303030;
-  border-radius:13px;
-  overflow:hidden;
-  background:linear-gradient(145deg,#151515,#090909);
-  transition:.3s;
-}
-.product:hover{
-  transform:translateY(-5px);
-  border-color:#686868;
-  box-shadow:0 12px 30px #000;
-}
-.product.hidden{display:none}
-.product-image{
-  height:190px;
-  overflow:hidden;
-}
-.product-image img{
-  height:100%;
-  transition:.5s;
-}
-.product:hover .product-image img{transform:scale(1.06)}
-.product-info{
-  padding:14px 16px 17px;
-  text-align:center;
-}
-.product-info h3{
-  font-size:16px;
-  font-weight:800;
-  margin-bottom:6px;
-}
-.product-info p{
-  color:#c2c2c2;
-  font-size:11px;
-  min-height:30px;
-  line-height:1.5;
-}
-.price{
-  display:block;
-  font-size:17px;
-  font-weight:800;
-  margin:11px 0;
-}
-.product-order{
-  display:block;
-  width:75%;
-  margin:auto;
-  background:var(--red);
-  color:white;
-  border:0;
-  border-radius:25px;
-  padding:9px;
-  font-size:11px;
-  font-weight:800;
-  transition:.25s;
-}
-.product-order:hover{background:#ff263c}
-.empty{
-  display:none;
-  text-align:center;
-  color:#aaa;
-  padding:30px;
-}
-
-/* PROMOTION */
-.promo-section{padding:0 0 24px}
+.order-btn:hover{background:var(--red)}
 .promo{
-  min-height:205px;
-  border:1px solid #49302b;
-  border-radius:15px;
-  overflow:hidden;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.65),rgba(0,0,0,.05)),
-  url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=90") center/cover;
-  display:flex;
-  align-items:center;
-  padding:30px 45px;
+  max-width:1100px;margin:0 auto 70px;padding:32px 5%;
+  border-radius:22px;background:#171717;color:white;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.promo-content{max-width:400px}
-.discount{
-  display:inline-block;
-  background:var(--red);
-  border-radius:30px;
-  padding:6px 17px;
-  font-size:16px;
-  font-weight:800;
-  margin-bottom:12px;
-}
-.promo h2{
-  font-size:34px;
-  line-height:1.12;
-  font-weight:800;
-  margin-bottom:16px;
-}
+.promo h2{font-family:'Playfair Display',serif;font-size:30px}
+.promo p{color:#bbb;font-size:13px;margin-top:7px}
+.promo a{background:var(--red);padding:13px 20px;border-radius:25px;color:white;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+footer{background:#151515;color:white;padding:45px 5%}
+.footer-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{color:#aaa;font-size:13px;margin-top:10px}
+footer a{color:white;text-decoration:none}
+.footer-bottom{max-width:1100px;margin:30px auto 0;border-top:1px solid #333;padding-top:18px;color:#777;font-size:11px}
+.empty{text-align:center;padding:50px;color:#888;grid-column:1/-1}
 
-/* ABOUT */
-.about-section{padding:0 0 30px}
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:30px;
-  align-items:center;
+/* ADMIN */
+.modal{
+  display:none;position:fixed;inset:0;background:#0009;z-index:30;
+  align-items:center;justify-content:center;padding:15px;
 }
-.about-image{
-  height:265px;
-  overflow:hidden;
-  border-radius:13px;
+.modal.show{display:flex}
+.admin-box{
+  background:white;border-radius:20px;padding:25px;width:100%;
+  max-width:650px;max-height:90vh;overflow:auto;
 }
-.about-image img{height:100%}
-.about-content h2{
-  font-size:27px;
-  margin-bottom:10px;
+.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.admin-head h2{font-size:22px}
+.close-btn{border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:20px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-form label{font-size:11px;color:#777;display:block;margin-bottom:5px}
+.admin-form input,.admin-form select{
+  width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;outline:none;
 }
-.about-content p{
-  font-size:13px;
-  color:#c6c6c6;
-  line-height:1.75;
-  margin-bottom:11px;
+.admin-form .full{grid-column:1/-1}
+.admin-action{
+  border:0;background:var(--red);color:white;padding:12px 18px;
+  border-radius:10px;font-weight:700;margin-top:15px;
 }
-.more-link{
-  display:inline-block;
-  margin-top:5px;
-  background:var(--red);
-  padding:11px 18px;
-  border-radius:25px;
-  font-size:11px;
-  font-weight:800;
+.admin-list{margin-top:25px}
+.admin-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
+.admin-row strong{font-size:13px}
+.admin-row button{border:0;background:#f3e8e8;color:#b22;padding:7px 10px;border-radius:7px;font-size:11px}
+.login-area input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-top:12px}
+.hidden{display:none!important}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:50px}
+ .hero-art{min-height:230px}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-/* CONTACT */
-.contact-section{
-  padding:25px 0;
-  border-top:1px solid #242424;
-  border-bottom:1px solid #242424;
-  background:#0c0c0c;
-}
-.contact-layout{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:25px;
-  align-items:center;
-}
-.contact-title{font-size:18px;margin-bottom:6px}
-.contact-sub{font-size:11px;color:#aaa;margin-bottom:20px}
-.contact-items{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-.contact-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:12px;
-}
-.contact-icon{
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#190b0d;
-  border:1px solid #52141d;
-  color:var(--red);
-  font-size:18px;
-}
-.contact-item small{
-  display:block;
-  color:#aaa;
-  margin-top:3px;
-}
-.social-box{
-  border:1px solid #393939;
-  border-radius:14px;
-  padding:20px;
-  text-align:center;
-  background:#111;
-}
-.social-box strong{font-size:12px}
-.social-icons{
-  display:flex;
-  gap:13px;
-  justify-content:center;
-  margin-top:14px;
-}
-.social-icons a{
-  width:38px;
-  height:38px;
-  border:1px solid var(--red);
-  color:white;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:15px;
-  transition:.25s;
-}
-.social-icons a:hover{background:var(--red)}
-
-/* FOOTER */
-footer{padding:20px 0}
-.footer-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.copyright{
-  color:#aaa;
-  font-size:11px;
-  text-align:center;
-}
-
-/* SCROLL ANIMATION */
-.reveal{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.show{
-  opacity:1;
-  transform:translateY(0);
-}
-.back-top{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  width:43px;
-  height:43px;
-  border:1px solid #555;
-  background:#242424;
-  color:white;
-  border-radius:50%;
-  display:none;
-  z-index:80;
-  font-size:20px;
-}
-.back-top.show{display:block}
-
-/* RESPONSIVE */
-@media(max-width:850px){
-  .nav-links{gap:15px}
-  .nav-links a{font-size:10px}
-  .categories{grid-template-columns:repeat(3,1fr)}
-  .hero{background-position:58% center}
-}
-@media(max-width:600px){
-  .container{width:91%}
-  .navbar{height:65px}
-  .logo{font-size:19px}
-  .logo-icon{font-size:29px}
-  .menu-toggle{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    right:0;
-    padding:10px 5%;
-    background:#080808;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    border-bottom:1px solid #333;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{
-    padding:14px 0;
-    border-bottom:1px solid #222;
-    font-size:13px;
-  }
-  .nav-links a:after{display:none}
-  .navbar>.order-btn{display:none}
-  .hero{
-    min-height:540px;
-    align-items:flex-start;
-    background:
-    linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
-    url("https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=90") center/cover;
-  }
-  .hero-content{
-    width:100%;
-    padding:65px 0 130px;
-  }
-  .hero h1{font-size:43px;max-width:390px}
-  .hero p{font-size:14px}
-  .hero-features{
-    left:3%;
-    right:3%;
-    bottom:17px;
-    grid-template-columns:repeat(2,1fr);
-    row-gap:13px;
-  }
-  .hero-feature{border:0}
-  .hero-feature strong{font-size:10px}
-  .section-title h2{font-size:21px}
-  .title-line{gap:10px}
-  .title-line:before,.title-line:after{width:35px}
-  .categories{grid-template-columns:repeat(3,1fr);gap:10px}
-  .category img{height:85px}
-  .category h3{font-size:10px;padding:9px 2px}
-  .filters{
-    justify-content:flex-start;
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    padding-bottom:8px;
-  }
-  .filter{flex-shrink:0}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .product-image{height:125px}
-  .product-info{padding:11px 8px 13px}
-  .product-info h3{font-size:12px}
-  .product-info p{font-size:10px;min-height:32px}
-  .price{font-size:14px;margin:9px 0}
-  .product-order{width:95%;font-size:10px;padding:8px 3px}
-  .promo{
-    min-height:205px;
-    padding:22px;
-    background-position:center;
-  }
-  .promo h2{font-size:27px}
-  .discount{font-size:13px}
-  .about-grid{grid-template-columns:1fr;gap:18px}
-  .about-image{height:210px}
-  .about-content h2{font-size:23px}
-  .about-content p{font-size:12px}
-  .contact-layout{grid-template-columns:1fr}
-  .contact-items{grid-template-columns:1fr;gap:14px}
-  .social-box{width:100%}
-  .footer-row{flex-direction:column}
-  .copyright{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+@media(max-width:540px){
+ .nav{padding:14px 4%}
+ .logo{font-size:19px}
+ .nav a{display:none}
+ .hero{padding:45px 5%}
+ .hero h1{font-size:48px}
+ .hero-art{min-height:190px}
+ .section{padding:30px 4% 55px}
+ .section-heading h2{font-size:31px}
+ .menu-grid{grid-template-columns:1fr;gap:12px}
+ .food-card{padding:19px}
+ .promo{margin:0 4% 50px;display:block}
+ .promo a{display:inline-block;margin-top:17px}
+ .admin-form{grid-template-columns:1fr}
+ .admin-form .full{grid-column:auto}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="container navbar">
-    <a href="#home" class="logo">
-      <span class="logo-icon">🍕</span>
-      <span style="color:white">PIZZA <span>HOUSE</span></span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Menyu">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Bosh sahifa</a>
-      <a href="#menu">Menyu</a>
-      <a href="#promotion">Aksiyalar</a>
-      <a href="#about">Biz haqimizda</a>
-      <a href="#contact">Aloqa</a>
-    </nav>
-
-    <a class="order-btn" href="tel:+998915452630">☎ Buyurtma berish</a>
+ <div class="nav">
+  <div class="logo">PIZZA <span>HOUSE.</span></div>
+  <div class="nav-right">
+   <a href="#menu">Menyu</a>
+   <a href="#contact">Aloqa</a>
+   <button class="admin-open" onclick="openAdmin()">Admin panel</button>
   </div>
+ </div>
 </header>
 
-<main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content reveal">
-      <h1>Har bir luqmada <span>alohida ta’m!</span></h1>
-      <p>Pizza House – ajoyib ta’m va sifat bir joyda!</p>
-      <div class="hero-actions">
-        <a class="order-btn" href="tel:+998915452630">☎ Buyurtma berish →</a>
-        <a class="video-link" href="#menu">
-          <span class="play">▶</span> Menyuni ko‘rish
-        </a>
-      </div>
-    </div>
+<section class="hero">
+ <div>
+  <div class="eyebrow">Pizza House Caffe</div>
+  <h1>Har luqmada<br><span>mazali</span> lahza.</h1>
+  <p>Sevimli taomlaringizni tanlang. Pizza House menyusi bilan tanishing va buyurtma bering.</p>
+  <div class="hero-actions">
+   <a href="#menu" class="primary-btn">Menyuni ko‘rish</a>
+   <a href="#contact" class="secondary-btn">Biz bilan bog‘lanish</a>
   </div>
-
-  <div class="hero-features">
-    <div class="hero-feature">
-      <span class="symbol">♨</span>
-      <strong>Yuqori sifat</strong>
-    </div>
-    <div class="hero-feature">
-      <span class="symbol">ϟ</span>
-      <strong>Tez xizmat</strong>
-    </div>
-    <div class="hero-feature">
-      <span class="symbol">☆</span>
-      <strong>Ajoyib ta’m</strong>
-    </div>
-    <div class="hero-feature">
-      <span class="symbol">♡</span>
-      <strong>Mijozlar ishonchi</strong>
-    </div>
-  </div>
+ </div>
+ <div class="hero-art">
+  <div><strong>🍕</strong><span>MAZALI TANLOV</span></div>
+ </div>
 </section>
 
-<!-- CATEGORIES -->
-<section class="categories-section" id="categories">
-  <div class="container">
-    <div class="section-title reveal">
-      <div class="title-line"><h2>Menyu kategoriyalari</h2></div>
-      <p>O‘zingizga yoqqan taomni tanlang</p>
-    </div>
-
-    <div class="categories reveal">
-      <div class="category" data-category="pizza">
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=85" alt="Pitsalar" loading="lazy">
-        <h3>Pitsalar</h3>
-      </div>
-      <div class="category" data-category="burger">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=85" alt="Burgerlar" loading="lazy">
-        <h3>Burgerlar</h3>
-      </div>
-      <div class="category" data-category="lavash">
-        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=85" alt="Lavashlar" loading="lazy">
-        <h3>Lavashlar</h3>
-      </div>
-      <div class="category" data-category="salad">
-        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=85" alt="Salatlar" loading="lazy">
-        <h3>Salatlar</h3>
-      </div>
-      <div class="category" data-category="snack">
-        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=85" alt="Gazaklar" loading="lazy">
-        <h3>Gazaklar</h3>
-      </div>
-      <div class="category" data-category="drink">
-        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=85" alt="Ichimliklar" loading="lazy">
-        <h3>Ichimliklar</h3>
-      </div>
-    </div>
-  </div>
+<section class="section" id="menu">
+ <div class="section-heading">
+  <div class="eyebrow">Bizning taomlar</div>
+  <h2>Asosiy menyu</h2>
+  <p>O‘zingiz yoqtirgan taomni tanlang</p>
+ </div>
+ <div class="categories" id="categories"></div>
+ <div class="menu-grid" id="menuGrid"></div>
 </section>
 
-<!-- MENU -->
-<section class="menu-section" id="menu">
-  <div class="container">
-    <div class="section-title reveal">
-      <div class="title-line"><h2>Bizning menyu</h2></div>
-      <p>Eng mazali taomlarimiz</p>
-    </div>
-
-    <div class="filters reveal">
-      <button class="filter active" data-filter="all">Barchasi</button>
-      <button class="filter" data-filter="pizza">Pitsalar</button>
-      <button class="filter" data-filter="burger">Burgerlar</button>
-      <button class="filter" data-filter="lavash">Lavashlar</button>
-      <button class="filter" data-filter="salad">Salatlar</button>
-      <button class="filter" data-filter="snack">Gazaklar</button>
-      <button class="filter" data-filter="drink">Ichimliklar</button>
-    </div>
-
-    <input class="search" id="search" type="search" placeholder="Taom nomini qidirish...">
-
-    <div class="products" id="products">
-
-      <article class="product reveal" data-category="pizza" data-name="Margarita Pizza">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=850&q=90" alt="Margarita pizza" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Margarita Pizza</h3>
-          <p>Pomidor sousi, mozzarella pishlog‘i va pomidor</p>
-          <span class="price">69 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="pizza" data-name="Pepperoni Pizza">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=850&q=90" alt="Pepperoni pizza" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Pepperoni Pizza</h3>
-          <p>Pepperoni va pishloq</p>
-          <span class="price">89 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="pizza" data-name="Chicken Pizza">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=850&q=90" alt="Chicken pizza" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Chicken Pizza</h3>
-          <p>Tovuq go‘shti bilan</p>
-          <span class="price">79 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="burger" data-name="Classic Burger">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=850&q=90" alt="Classic burger" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Classic Burger</h3>
-          <p>Mol go‘shti, pishloq va maxsus sous</p>
-          <span class="price">45 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="burger" data-name="Cheese Burger">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=850&q=90" alt="Cheeseburger" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Cheese Burger</h3>
-          <p>Pishloq, kotlet va maxsus sous</p>
-          <span class="price">49 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="lavash" data-name="Chicken Lavash">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=850&q=90" alt="Chicken lavash" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Chicken Lavash</h3>
-          <p>Tovuq go‘shti va yangi sabzavotlar</p>
-          <span class="price">35 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="lavash" data-name="Beef Lavash">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=850&q=90" alt="Beef lavash" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Beef Lavash</h3>
-          <p>Mol go‘shti va maxsus sous</p>
-          <span class="price">39 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="salad" data-name="Caesar Salad">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=850&q=90" alt="Caesar salad" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Caesar Salad</h3>
-          <p>Tovuq, salat bargi va pishloq</p>
-          <span class="price">39 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="snack" data-name="French Fries">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=850&q=90" alt="French fries" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>French Fries</h3>
-          <p>Qarsildoq kartoshka fri</p>
-          <span class="price">18 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="drink" data-name="Cola">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=850&q=90" alt="Cola" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Cola</h3>
-          <p>Muzdek gazlangan ichimlik</p>
-          <span class="price">12 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-      <article class="product reveal" data-category="drink" data-name="Fresh Juice">
-        <div class="product-image">
-          <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=850&q=90" alt="Fresh juice" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3>Fresh Juice</h3>
-          <p>Tabiiy mevali ichimlik</p>
-          <span class="price">20 000 so‘m</span>
-          <button class="product-order">Buyurtma berish</button>
-        </div>
-      </article>
-
-    </div>
-    <div class="empty" id="empty">Bunday taom topilmadi.</div>
-  </div>
+<section class="promo" id="promoSection">
+ <div>
+  <div class="eyebrow">Pizza House</div>
+  <h2>Yaxshi ta’m — yaxshi kayfiyat.</h2>
+  <p>Do‘stlaringiz bilan mazali lahzalardan bahramand bo‘ling.</p>
+ </div>
+ <a id="promoOrder" href="#contact">Buyurtma berish</a>
 </section>
 
-<!-- PROMOTION -->
-<section class="promo-section" id="promotion">
-  <div class="container">
-    <div class="promo reveal">
-      <div class="promo-content">
-        <span class="discount">MAXSUS TAKLIF</span>
-        <h2>Pizza House bilan mazali lahzalar!</h2>
-        <a href="tel:+998915452630" class="order-btn">Buyurtma berish →</a>
-      </div>
-    </div>
+<footer id="contact">
+ <div class="footer-inner">
+  <div>
+   <div class="logo">PIZZA <span>HOUSE.</span></div>
+   <p>Ta’m va sifat uyg‘unligi.</p>
   </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-section" id="about">
-  <div class="container about-grid reveal">
-    <div class="about-image">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=90" alt="Restoran muhiti" loading="lazy">
-    </div>
-    <div class="about-content">
-      <h2>Biz haqimizda</h2>
-      <p>Pizza House — bu nafaqat taom, balki yoqimli kayfiyat!</p>
-      <p>Biz mehmonlarimizga mazali taomlar va yoqimli muhit taqdim etishga intilamiz. Har bir tashrifingiz unutilmas bo‘lishi uchun xizmat qilamiz.</p>
-      <a class="more-link" href="#contact">Batafsil →</a>
-    </div>
+  <div>
+   <strong>Aloqa</strong>
+   <p id="phoneText">Telefon raqam kiritilmagan</p>
+   <p id="addressText">Manzil: ma’lumot kiritilmagan</p>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="container contact-layout">
-    <div>
-      <h2 class="contact-title">Aloqa</h2>
-      <p class="contact-sub">Biz bilan bog‘laning</p>
-
-      <div class="contact-items">
-        <div class="contact-item">
-          <span class="contact-icon">☎</span>
-          <div>
-            <strong><a href="tel:+998915452630">+998 91 545 26 30</a></strong>
-            <small>Buyurtma uchun</small>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-icon">◎</span>
-          <div>
-            <strong>Instagram</strong>
-            <small>@pizza.houseuz</small>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="social-box">
-      <strong>Biz ijtimoiy tarmoqlarda</strong>
-      <div class="social-icons">
-        <a href="https://www.instagram.com/pizza.houseuz/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-      </div>
-    </div>
+  <div>
+   <strong>Ijtimoiy tarmoqlar</strong>
+   <p><a id="telegramLink" href="#">Telegram</a></p>
+   <p><a id="instagramLink" href="#">Instagram</a></p>
   </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container footer-row">
-    <a href="#home" class="logo">
-      <span class="logo-icon">🍕</span>
-      <span style="color:white">PIZZA <span>HOUSE</span></span>
-    </a>
-    <p class="copyright">© <span id="year"></span> Pizza House. Barcha huquqlar himoyalangan.</p>
-    <a href="#home" class="social-icons" aria-label="Yuqoriga">↑</a>
-  </div>
+ </div>
+ <div class="footer-bottom">© 2026 Pizza House. Barcha huquqlar himoyalangan.</div>
 </footer>
 
-<button class="back-top" id="backTop" aria-label="Yuqoriga">↑</button>
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal">
+ <div class="admin-box">
+  <div class="admin-head">
+   <h2>Admin panel</h2>
+   <button class="close-btn" onclick="closeAdmin()">×</button>
+  </div>
+
+  <div id="loginArea" class="login-area">
+   <p style="color:#777;font-size:13px">Boshqaruv paneliga kirish uchun kodni kiriting.</p>
+   <input type="password" id="adminPin" placeholder="Admin kodi">
+   <button class="admin-action" onclick="loginAdmin()">Kirish</button>
+   <p id="loginError" style="color:red;font-size:12px;margin-top:10px"></p>
+  </div>
+
+  <div id="adminContent" class="hidden">
+   <h3 style="margin-bottom:14px">Taom qo‘shish / tahrirlash</h3>
+   <div class="admin-form">
+    <div>
+     <label>Taom nomi</label>
+     <input id="fName" placeholder="Masalan: Pepperoni pizza">
+    </div>
+    <div>
+     <label>Kategoriya</label>
+     <select id="fCategory">
+      <option value="Pizza">Pizza</option>
+      <option value="Salat">Salat</option>
+      <option value="Shaurma">Shaurma</option>
+      <option value="Burger">Burger</option>
+     </select>
+    </div>
+    <div>
+     <label>Narxi (oddiy taomlar uchun)</label>
+     <input id="fPrice" type="number" placeholder="40000">
+    </div>
+    <div>
+     <label>Hajmli taom narxlari</label>
+     <input id="fSizes" placeholder="25:55000,30:70000">
+    </div>
+    <div class="full">
+     <label>Qisqacha tavsif</label>
+     <input id="fDesc" placeholder="Taom haqida qisqacha">
+    </div>
+   </div>
+   <button class="admin-action" onclick="saveFood()">Saqlash</button>
+   <button class="admin-action" style="background:#333" onclick="cancelEdit()">Tozalash</button>
+
+   <div class="admin-list">
+    <h3 style="margin-bottom:10px">Menyu taomlari</h3>
+    <div id="adminFoodList"></div>
+   </div>
+
+   <hr style="border:0;border-top:1px solid #eee;margin:25px 0">
+   <h3>Kontakt ma’lumotlari</h3>
+   <div class="admin-form" style="margin-top:12px">
+    <div>
+     <label>Telefon</label>
+     <input id="setPhone" placeholder="+998 90 000 00 00">
+    </div>
+    <div>
+     <label>Manzil</label>
+     <input id="setAddress" placeholder="Restoran manzili">
+    </div>
+    <div>
+     <label>Telegram havolasi</label>
+     <input id="setTelegram" placeholder="https://t.me/...">
+    </div>
+    <div>
+     <label>Instagram havolasi</label>
+     <input id="setInstagram" placeholder="https://instagram.com/...">
+    </div>
+   </div>
+   <button class="admin-action" onclick="saveSettings()">Kontaktlarni saqlash</button>
+   <button class="admin-action" style="background:#333" onclick="logoutAdmin()">Chiqish</button>
+  </div>
+ </div>
+</div>
 
 <script>
-const PHONE = "998915452630";
+const defaultFoods = [
+ // PIZZA
+ {id:1,name:"Go‘shtli pizza",category:"Pizza",desc:"Go‘shtli mazali pizza",sizes:{"25 sm":55000,"30 sm":70000,"40 sm":100000,"50 sm":140000}},
+ {id:2,name:"Margarita pizza",category:"Pizza",desc:"Margarita pizza",sizes:{"25 sm":40000,"30 sm":55000,"40 sm":65000,"50 sm":95000}},
+ {id:3,name:"Qazili pizza",category:"Pizza",desc:"Qazi qo‘shilgan pizza",sizes:{"25 sm":55000,"30 sm":70000,"40 sm":100000,"50 sm":140000}},
+ {id:4,name:"Qo‘ziqorinli pizza",category:"Pizza",desc:"Qo‘ziqorinli pizza",sizes:{"25 sm":50000,"30 sm":70000,"40 sm":90000,"50 sm":110000}},
+ {id:5,name:"Assorti pizza",category:"Pizza",desc:"Turli masalliqli pizza",sizes:{"25 sm":60000,"30 sm":80000,"40 sm":100000,"50 sm":130000}},
+ {id:6,name:"BBQ pizza",category:"Pizza",desc:"BBQ sousli pizza",sizes:{"25 sm":47000,"30 sm":65000,"40 sm":88000,"50 sm":110000}},
+ {id:7,name:"Pepperoni pizza",category:"Pizza",desc:"Pepperoni pizza",sizes:{"25 sm":55000,"30 sm":77000,"40 sm":95000,"50 sm":110000}},
+ {id:8,name:"Sosisqali pizza",category:"Pizza",desc:"Sosisqali pizza",sizes:{"25 sm":55000,"30 sm":77000,"40 sm":95000,"50 sm":110000}},
+ {id:9,name:"Tovuqli pizza",category:"Pizza",desc:"Tovuqli pizza",sizes:{"25 sm":55000,"30 sm":78000,"40 sm":95000,"50 sm":110000}},
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+ // SALATLAR
+ {id:10,name:"Vinegred",category:"Salat",price:50000},
+ {id:11,name:"Grecheskiy",category:"Salat",price:40000},
+ {id:12,name:"Svejiy",category:"Salat",price:40000},
+ {id:13,name:"Majnuntol",category:"Salat",price:40000},
+ {id:14,name:"Oliviya",category:"Salat",price:45000},
+ {id:15,name:"Qo‘ziqorinli",category:"Salat",price:40000},
+ {id:16,name:"Asia",category:"Salat",price:40000},
+ {id:17,name:"Fransuskiy",category:"Salat",price:50000},
+ {id:18,name:"Xe",category:"Salat",price:50000},
+ {id:19,name:"Smak",category:"Salat",price:35000},
+ {id:20,name:"Sezar",category:"Salat",price:40000},
+ {id:21,name:"Mujiskiy kapriz",category:"Salat",price:50000},
 
-/* MOBILE NAVIGATION */
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+ // SHAURMA GO'SHTLI
+ {id:22,name:"Go‘shtli Pito",category:"Shaurma",desc:"Go‘shtli shaurma",sizes:{"Mini":30000,"Average":35000,"Middle":40000,"Big":50000}},
+ {id:23,name:"Go‘shtli Non",category:"Shaurma",desc:"Non ichida go‘shtli shaurma",sizes:{"Mini":30000,"Average":35000,"Middle":40000,"Big":50000}},
+ {id:24,name:"Go‘shtli Lavash",category:"Shaurma",desc:"Go‘shtli lavash",sizes:{"Mini":35000,"Average":40000,"Middle":45000,"Big":50000}},
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
+ // SHAURMA TOVUQLI
+ {id:25,name:"Tovuqli Pito",category:"Shaurma",desc:"Tovuqli shaurma",sizes:{"Mini":25000,"Average":30000,"Middle":35000,"Big":40000}},
+ {id:26,name:"Tovuqli Non",category:"Shaurma",desc:"Tovuqli non",sizes:{"Mini":25000,"Average":30000,"Middle":35000,"Big":40000}},
+ {id:27,name:"Tovuqli Lavash",category:"Shaurma",desc:"Tovuqli lavash",sizes:{"Mini":25000,"Average":30000,"Middle":35000,"Big":40000}},
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
-});
+ // BURGERLAR
+ {id:28,name:"Big Burger",category:"Burger",price:48000},
+ {id:29,name:"Steak Burger",category:"Burger",price:49000},
+ {id:30,name:"Mix Burger",category:"Burger",price:46000},
+ {id:31,name:"Qazili Burger",category:"Burger",price:42000},
+ {id:32,name:"Cheese Burger",category:"Burger",price:38000},
+ {id:33,name:"Chicken Burger",category:"Burger",price:33000},
+ {id:34,name:"Istanbul Burger",category:"Burger",price:39000},
+ {id:35,name:"Classic Burger",category:"Burger",price:35000},
+ {id:36,name:"New York Burger",category:"Burger",price:37000},
+ {id:37,name:"Texas Burger",category:"Burger",price:36000}
+];
 
-/* FILTER AND SEARCH */
-let currentFilter = "all";
+let foods = loadFoods();
+let selectedCategory = "Barchasi";
+let editingId = null;
+let settings = JSON.parse(localStorage.getItem("phSettings") || "{}");
 
-const cards = [...document.querySelectorAll(".product")];
-const filters = [...document.querySelectorAll(".filter")];
-const search = document.getElementById("search");
-const empty = document.getElementById("empty");
-
-function renderProducts(){
-  const query = search.value.trim().toLowerCase();
-  let count = 0;
-
-  cards.forEach(card => {
-    const category = card.dataset.category;
-    const name = card.dataset.name.toLowerCase();
-
-    const categoryMatch =
-      currentFilter === "all" || category === currentFilter;
-
-    const searchMatch = name.includes(query);
-    const visible = categoryMatch && searchMatch;
-
-    card.classList.toggle("hidden", !visible);
-
-    if(visible) count++;
-  });
-
-  empty.style.display = count ? "none" : "block";
+function loadFoods(){
+ try{
+  const saved=localStorage.getItem("phFoods");
+  return saved ? JSON.parse(saved) : defaultFoods;
+ }catch(e){return defaultFoods}
+}
+function money(n){return Number(n).toLocaleString("uz-UZ")+" so‘m"}
+function saveFoods(){localStorage.setItem("phFoods",JSON.stringify(foods))}
+function renderCategories(){
+ const cats=["Barchasi","Pizza","Shaurma","Burger","Salat"];
+ document.getElementById("categories").innerHTML=cats.map(c=>
+ `<button class="category-btn ${selectedCategory===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function chooseCategory(c){selectedCategory=c;renderCategories();renderFoods()}
+function renderFoods(){
+ const list=selectedCategory==="Barchasi"?foods:foods.filter(f=>f.category===selectedCategory);
+ const grid=document.getElementById("menuGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">Bu bo‘limda hozircha taom yo‘q.</div>';return}
+ grid.innerHTML=list.map(f=>{
+  const sizes=f.sizes && Object.keys(f.sizes).length;
+  const minPrice=sizes?Math.min(...Object.values(f.sizes)):Number(f.price||0);
+  return `<article class="food-card">
+   <div class="food-top">
+    <div><div class="food-category">${f.category}</div><h3>${escapeHTML(f.name)}</h3></div>
+   </div>
+   <p class="food-desc">${escapeHTML(f.desc||"Pizza House maxsus menyusi")}</p>
+   ${sizes?`<div class="sizes">${Object.entries(f.sizes).map(([s,p])=>`<span class="size-chip">${escapeHTML(s)} <b>${money(p)}</b></span>`).join("")}</div>`:""}
+   <div class="food-price">${money(minPrice)}${sizes?'<small> dan boshlanadi</small>':""}</div>
+   <a class="order-btn" href="${phoneOrderLink()}">Buyurtma berish</a>
+  </article>`;
+ }).join("");
+}
+function escapeHTML(str){
+ return String(str??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function phoneOrderLink(){
+ const p=(settings.phone||"").replace(/\D/g,"");
+ return p?`tel:+${p}`:"#contact";
 }
 
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    currentFilter = button.dataset.filter;
-
-    filters.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-
-    renderProducts();
+function openAdmin(){document.getElementById("adminModal").classList.add("show")}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
+function loginAdmin(){
+ if(document.getElementById("adminPin").value==="2468"){
+  document.getElementById("loginArea").classList.add("hidden");
+  document.getElementById("adminContent").classList.remove("hidden");
+  document.getElementById("loginError").textContent="";
+  fillSettings();renderAdminList();
+ }else{
+  document.getElementById("loginError").textContent="Kod noto‘g‘ri. Qayta urinib ko‘ring.";
+ }
+}
+function logoutAdmin(){
+ document.getElementById("adminContent").classList.add("hidden");
+ document.getElementById("loginArea").classList.remove("hidden");
+ document.getElementById("adminPin").value="";
+ cancelEdit();
+}
+function saveFood(){
+ const name=document.getElementById("fName").value.trim();
+ const category=document.getElementById("fCategory").value;
+ const price=Number(document.getElementById("fPrice").value);
+ const sizesText=document.getElementById("fSizes").value.trim();
+ const desc=document.getElementById("fDesc").value.trim();
+ if(!name){alert("Taom nomini kiriting.");return}
+ let sizes={};
+ if(sizesText){
+  sizesText.split(",").forEach(part=>{
+   const [s,p]=part.split(":");
+   if(s && Number(p)>0)sizes[s.trim()]=Number(p);
   });
-});
-
-document.querySelectorAll(".category").forEach(category => {
-  category.addEventListener("click", () => {
-    currentFilter = category.dataset.category;
-
-    filters.forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === currentFilter
-      );
-    });
-
-    renderProducts();
-
-    document.getElementById("menu").scrollIntoView({
-      behavior:"smooth"
-    });
-  });
-});
-
-search.addEventListener("input", renderProducts);
-
-/* WHATSAPP ORDER */
-document.querySelectorAll(".product-order").forEach(button => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".product");
-    const name = card.dataset.name;
-    const price = card.querySelector(".price").textContent;
-
-    const message =
-      `Assalomu alaykum! ${name} buyurtma qilmoqchiman. Narxi: ${price}`;
-
-    const url =
-      `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank");
-  });
-});
-
-/* SCROLL REVEAL */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
-  });
-},{
-  threshold:0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-
-/* BACK TO TOP */
-const backTop = document.getElementById("backTop");
-
-window.addEventListener("scroll", () => {
-  backTop.classList.toggle("show", window.scrollY > 500);
-});
-
-backTop.addEventListener("click", () => {
-  window.scrollTo({top:0,behavior:"smooth"});
-});
+ }
+ if(!Object.keys(sizes).length && price<=0){alert("Narx yoki hajmli narxlarni kiriting.");return}
+ const item={id:editingId||Date.now(),name,category,desc};
+ if(Object.keys(sizes).length)item.sizes=sizes;else item.price=price;
+ if(editingId){
+  foods=foods.map(f=>f.id===editingId?item:f);
+ }else{foods.push(item)}
+ saveFoods();cancelEdit();renderFoods();renderAdminList();
+ alert("Menyu saqlandi!");
+}
+function editFood(id){
+ const f=foods.find(x=>x.id===id);if(!f)return;
+ editingId=id;
+ document.getElementById("fName").value=f.name;
+ document.getElementById("fCategory").value=f.category;
+ document.getElementById("fPrice").value=f.price||"";
+ document.getElementById("fSizes").value=f.sizes?Object.entries(f.sizes).map(([s,p])=>s+":"+p).join(","):"";
+ document.getElementById("fDesc").value=f.desc||"";
+ window.scrollTo({top:document.getElementById("adminModal").offsetTop,behavior:"smooth"});
+}
+function deleteFood(id){
+ if(!confirm("Bu taomni menyudan o‘chirmoqchimisiz?"))return;
+ foods=foods.filter(f=>f.id!==id);saveFoods();renderFoods();renderAdminList();
+}
+function cancelEdit(){
+ editingId=null;
+ ["fName","fPrice","fSizes","fDesc"].forEach(id=>document.getElementById(id).value="");
+}
+function renderAdminList(){
+ document.getElementById("adminFoodList").innerHTML=foods.map(f=>
+ `<div class="admin-row">
+  <div><strong>${escapeHTML(f.name)}</strong><div style="font-size:11px;color:#888">${f.category}</div></div>
+  <div style="display:flex;gap:6px">
+   <button onclick="editFood(${f.id})">Tahrirlash</button>
+   <button onclick="deleteFood(${f.id})">O‘chirish</button>
+  </div>
+ </div>`
+ ).join("");
+}
+function fillSettings(){
+ document.getElementById("setPhone").value=settings.phone||"";
+ document.getElementById("setAddress").value=settings.address||"";
+ document.getElementById("setTelegram").value=settings.telegram||"";
+ document.getElementById("setInstagram").value=settings.instagram||"";
+}
+function saveSettings(){
+ settings={
+  phone:document.getElementById("setPhone").value.trim(),
+  address:document.getElementById("setAddress").value.trim(),
+  telegram:document.getElementById("setTelegram").value.trim(),
+  instagram:document.getElementById("setInstagram").value.trim()
+ };
+ localStorage.setItem("phSettings",JSON.stringify(settings));
+ renderSettings();alert("Kontakt ma’lumotlari saqlandi.");
+}
+function renderSettings(){
+ document.getElementById("phoneText").textContent=settings.phone||"Telefon raqam kiritilmagan";
+ document.getElementById("addressText").textContent="Manzil: "+(settings.address||"ma’lumot kiritilmagan");
+ const tel=document.getElementById("telegramLink");
+ tel.href=settings.telegram||"#";tel.target="_blank";
+ const insta=document.getElementById("instagramLink");
+ insta.href=settings.instagram||"#";insta.target="_blank";
+}
+renderCategories();
+renderFoods();
+renderSettings();
 </script>
-
 </body>
 </html>
