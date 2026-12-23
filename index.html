@@ -3,776 +3,998 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>Pizza House | Menyu</title>
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Pizza House — mazali pitsa, lavash, burger va salatlar. Menyu va narxlar bilan tanishing.">
+<title>Pizza House | Mazali lahzalar</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #080808;
-  --card: #111111;
-  --card2: #171717;
-  --red: #e50920;
-  --white: #ffffff;
-  --muted: #a5a5a5;
-  --border: rgba(255,255,255,.09);
+:root{
+  --bg:#090909;
+  --surface:#111111;
+  --surface2:#181818;
+  --red:#e50920;
+  --red2:#ff263e;
+  --white:#ffffff;
+  --muted:#999999;
+  --border:rgba(255,255,255,.09);
+  --radius:20px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+button,input{
+  font:inherit;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
+button{
+  cursor:pointer;
 }
 
-.container {
-  width: min(1180px, 91%);
-  margin: auto;
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+section{
+  padding:90px 0;
+}
+
+.section-head{
+  margin-bottom:35px;
+}
+
+.eyebrow{
+  color:var(--red2);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.12;
+}
+
+.section-description{
+  color:var(--muted);
+  margin-top:12px;
+  max-width:550px;
+  line-height:1.7;
+  font-size:14px;
 }
 
 /* HEADER */
 
-header {
-  width: 100%;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(8,8,8,.92);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(9,9,9,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
 
-.navbar {
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.navbar{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -.8px;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
-.logo-icon {
-  width: 39px;
-  height: 39px;
-  background: var(--red);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
+.logo-icon{
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  background:var(--red);
+  display:grid;
+  place-items:center;
+  font-size:21px;
 }
 
-.logo span {
-  color: var(--red);
+.logo span{
+  color:var(--red2);
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
 }
 
-.nav-links a {
-  color: #d0d0d0;
-  font-size: 13px;
-  transition: .3s;
+.nav-links a{
+  color:#c7c7c7;
+  font-size:13px;
+  font-weight:600;
+  transition:.25s;
 }
 
-.nav-links a:hover {
-  color: var(--red);
+.nav-links a:hover{
+  color:var(--red2);
 }
 
-.order-btn {
-  background: var(--red);
-  color: white;
-  padding: 13px 21px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
-  border: none;
+.nav-order{
+  background:var(--red);
+  padding:12px 20px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:700;
+  transition:.25s;
 }
 
-.order-btn:hover {
-  background: #bd0719;
-  transform: translateY(-2px);
+.nav-order:hover{
+  background:var(--red2);
+  transform:translateY(-2px);
 }
 
-.menu-toggle {
-  display: none;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 27px;
+.menu-toggle{
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:27px;
 }
 
 /* HERO */
 
-.hero {
-  min-height: 610px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, #080808 5%, rgba(8,8,8,.92) 35%, rgba(8,8,8,.25) 100%),
-    url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85");
-  background-position: center;
-  background-size: cover;
+.hero{
+  min-height:730px;
+  padding:150px 0 80px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero-content {
-  max-width: 650px;
-  padding: 90px 0;
+.hero::before{
+  content:"";
+  position:absolute;
+  width:550px;
+  height:550px;
+  background:rgba(229,9,32,.13);
+  filter:blur(120px);
+  border-radius:50%;
+  top:70px;
+  right:-100px;
+  pointer-events:none;
 }
 
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #ff6877;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+  position:relative;
+  z-index:1;
 }
 
-.hero-label::before {
-  content: "";
-  width: 27px;
-  height: 2px;
-  background: var(--red);
+.hero-label{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  background:rgba(229,9,32,.12);
+  border:1px solid rgba(229,9,32,.25);
+  color:#ff6978;
+  border-radius:50px;
+  padding:9px 15px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:25px;
 }
 
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(44px, 6vw, 76px);
-  line-height: 1.08;
-  margin-bottom: 23px;
+.hero-label i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--red2);
 }
 
-.hero h1 span {
-  color: var(--red);
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(45px,6vw,75px);
+  line-height:1.04;
+  letter-spacing:-2px;
+  max-width:600px;
 }
 
-.hero p {
-  color: #c0c0c0;
-  font-size: 16px;
-  line-height: 1.8;
-  max-width: 480px;
-  margin-bottom: 32px;
+.hero h1 span{
+  color:var(--red2);
 }
 
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
+.hero-text{
+  color:#a7a7a7;
+  line-height:1.8;
+  font-size:15px;
+  max-width:470px;
+  margin:25px 0 32px;
 }
 
-.btn-primary,
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 25px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 700;
-  transition: .3s;
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
-.btn-primary {
-  background: var(--red);
+.primary-btn{
+  background:var(--red);
+  border:1px solid var(--red);
+  color:white;
+  padding:15px 24px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:.25s;
 }
 
-.btn-primary:hover {
-  background: #bd0719;
-  transform: translateY(-3px);
+.primary-btn:hover{
+  background:var(--red2);
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(229,9,32,.25);
 }
 
-.btn-outline {
-  border: 1px solid rgba(255,255,255,.3);
+.secondary-btn{
+  border:1px solid var(--border);
+  padding:15px 24px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+  transition:.25s;
 }
 
-.btn-outline:hover {
-  background: white;
-  color: black;
+.secondary-btn:hover{
+  border-color:var(--red);
+}
+
+.hero-image-wrap{
+  position:relative;
+}
+
+.hero-image{
+  width:100%;
+  height:480px;
+  object-fit:cover;
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 35px 90px rgba(0,0,0,.55);
+}
+
+.hero-image-wrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:28px;
+  background:linear-gradient(0deg,rgba(0,0,0,.22),transparent 55%);
+  pointer-events:none;
+}
+
+.hero-floating{
+  position:absolute;
+  bottom:25px;
+  left:-25px;
+  z-index:2;
+  background:#171717;
+  border:1px solid var(--border);
+  padding:17px 22px;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.hero-floating strong{
+  display:block;
+  font-size:15px;
+  margin-bottom:4px;
+}
+
+.hero-floating small{
+  color:var(--muted);
+  font-size:11px;
 }
 
 /* FEATURES */
 
-.features {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: #0d0d0d;
+.features{
+  padding:0 0 35px;
 }
 
-.features-inner {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:18px;
+  overflow:hidden;
 }
 
-.feature {
-  padding: 27px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  border-right: 1px solid var(--border);
+.feature{
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  border-right:1px solid var(--border);
 }
 
-.feature:last-child {
-  border: none;
+.feature:last-child{
+  border-right:0;
 }
 
-.feature-icon {
-  font-size: 25px;
+.feature-icon{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:rgba(229,9,32,.12);
+  border-radius:13px;
+  font-size:21px;
 }
 
-.feature strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
+.feature strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
 }
 
-.feature small {
-  color: var(--muted);
-  font-size: 11px;
+.feature small{
+  color:var(--muted);
+  font-size:11px;
 }
 
-/* SECTION */
+/* CATEGORIES */
 
-.section {
-  padding: 95px 0;
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
+.category-card{
+  position:relative;
+  height:220px;
+  border-radius:17px;
+  overflow:hidden;
+  cursor:pointer;
+  border:1px solid var(--border);
+  transition:.3s;
 }
 
-.section-heading small {
-  color: var(--red);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  font-weight: 800;
+.category-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
 }
 
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 4vw, 48px);
-  margin-top: 12px;
+.category-card:hover img{
+  transform:scale(1.09);
 }
 
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 12px;
+.category-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.05) 80%);
 }
 
-/* CATEGORY */
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-  margin-bottom: 50px;
+.category-info{
+  position:absolute;
+  z-index:2;
+  bottom:18px;
+  left:18px;
 }
 
-.category-card {
-  position: relative;
-  height: 190px;
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  border: 1px solid var(--border);
+.category-info h3{
+  font-size:19px;
+  margin-bottom:5px;
 }
 
-.category-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: .6s;
-  opacity: .65;
-}
-
-.category-card:hover img {
-  transform: scale(1.1);
-  opacity: .9;
-}
-
-.category-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(0,0,0,.95), transparent 75%);
-}
-
-.category-card h3 {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  z-index: 2;
-  font-size: 19px;
+.category-info span{
+  color:#c8c8c8;
+  font-size:11px;
 }
 
 /* MENU */
 
-.menu-area {
-  background: #0c0c0c;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.menu-section{
+  background:#0d0d0d;
 }
 
-.menu-controls {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 27px;
+.menu-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.filter-btn {
-  background: #171717;
-  color: #c7c7c7;
-  border: 1px solid var(--border);
-  padding: 12px 22px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .25s;
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:min(300px,100%);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:0 15px;
+}
+
+.search-box span{
+  color:var(--muted);
+}
+
+.search-box input{
+  width:100%;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  padding:14px 0;
+  font-size:12px;
+}
+
+.search-box input::placeholder{
+  color:#777;
+}
+
+.filter-list{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:30px 0;
+}
+
+.filter-btn{
+  background:#171717;
+  border:1px solid var(--border);
+  color:#aaa;
+  border-radius:9px;
+  padding:11px 19px;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
 }
 
 .filter-btn:hover,
-.filter-btn.active {
-  background: var(--red);
-  color: white;
-  border-color: var(--red);
+.filter-btn.active{
+  background:var(--red);
+  color:white;
+  border-color:var(--red);
 }
 
-.search-box {
-  max-width: 420px;
-  margin: 0 auto 40px;
-  position: relative;
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-.search-box input {
-  width: 100%;
-  background: #171717;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 18px 16px 45px;
-  color: white;
-  outline: none;
-  font-size: 14px;
+.food-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.3s;
 }
 
-.search-box input:focus {
-  border-color: var(--red);
+.food-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(229,9,32,.5);
+  box-shadow:0 18px 45px rgba(0,0,0,.3);
 }
 
-.search-box span {
-  position: absolute;
-  left: 17px;
-  top: 14px;
-  font-size: 17px;
+.food-image-wrap{
+  height:215px;
+  overflow:hidden;
+  position:relative;
+  background:#202020;
 }
 
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.food-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
 }
 
-.product-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: .35s;
+.food-card:hover .food-image{
+  transform:scale(1.07);
 }
 
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(229,9,32,.5);
+.food-category{
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+  padding:7px 11px;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:700;
 }
 
-.product-image {
-  height: 190px;
-  overflow: hidden;
-  background: #191919;
+.food-content{
+  padding:19px;
 }
 
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: .5s;
+.food-content h3{
+  font-size:17px;
+  margin-bottom:9px;
 }
 
-.product-card:hover .product-image img {
-  transform: scale(1.06);
+.food-description{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:35px;
+  margin-bottom:15px;
 }
 
-.product-info {
-  padding: 20px;
+.food-bottom{
+  border-top:1px solid var(--border);
+  padding-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
-.product-info h3 {
-  font-size: 18px;
-  margin-bottom: 15px;
+.food-price{
+  font-size:15px;
+  font-weight:800;
 }
 
-.price-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+.food-price small{
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+  font-weight:500;
+  margin-top:4px;
 }
 
-.price-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: #c6c6c6;
-  font-size: 13px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,.06);
+.order-small{
+  background:rgba(229,9,32,.12);
+  color:#ff6676;
+  border:1px solid rgba(229,9,32,.25);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:10px;
+  font-weight:800;
+  transition:.2s;
 }
 
-.price-row:last-child {
-  border: none;
-  padding-bottom: 0;
+.order-small:hover{
+  background:var(--red);
+  color:white;
 }
 
-.price-row strong {
-  color: white;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.single-price {
-  font-size: 17px;
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.no-results {
-  display: none;
-  text-align: center;
-  color: var(--muted);
-  padding: 40px 10px;
+.no-results{
+  display:none;
+  color:var(--muted);
+  text-align:center;
+  padding:45px 10px;
+  grid-column:1/-1;
 }
 
 /* ABOUT */
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 55px;
-  align-items: center;
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
 }
 
-.about-image {
-  height: 420px;
-  border-radius: 16px;
-  overflow: hidden;
+.about-image{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:22px;
+  border:1px solid var(--border);
 }
 
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about-text{
+  color:#aaa;
+  font-size:14px;
+  line-height:1.9;
+  margin:20px 0;
 }
 
-.about-text small {
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
+.about-points{
+  display:grid;
+  gap:14px;
 }
 
-.about-text h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  line-height: 1.2;
-  margin: 15px 0 20px;
+.about-point{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+  font-weight:600;
 }
 
-.about-text p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
+.check{
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  background:rgba(229,9,32,.15);
+  color:#ff5b6e;
+  border-radius:7px;
 }
 
 /* CONTACT */
 
-.contact-section {
-  background:
-    linear-gradient(rgba(0,0,0,.86), rgba(0,0,0,.92)),
-    url("https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1600&q=85");
-  background-size: cover;
-  background-position: center;
-  border-top: 1px solid var(--border);
+.contact-section{
+  padding-top:30px;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  max-width: 750px;
-  margin: auto;
+.contact-box{
+  background:linear-gradient(120deg,#1b1012,#111);
+  border:1px solid rgba(229,9,32,.25);
+  border-radius:24px;
+  padding:50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
 }
 
-.contact-card {
-  background: rgba(20,20,20,.85);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 27px;
-  text-align: center;
+.contact-box h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,4vw,40px);
+  margin-bottom:12px;
 }
 
-.contact-card .icon {
-  font-size: 28px;
-  margin-bottom: 12px;
+.contact-box p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.7;
 }
 
-.contact-card h3 {
-  font-size: 16px;
-  margin-bottom: 9px;
-}
-
-.contact-card p {
-  color: #c0c0c0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+.contact-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
 /* FOOTER */
 
-footer {
-  background: #050505;
-  border-top: 1px solid var(--border);
-  padding: 28px 0;
+footer{
+  border-top:1px solid var(--border);
+  padding:35px 0;
+  margin-top:80px;
 }
 
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.footer-inner p {
-  color: #777;
-  font-size: 12px;
+.footer-copy{
+  color:#777;
+  font-size:11px;
 }
 
-.footer-social {
-  display: flex;
-  gap: 18px;
-  font-size: 13px;
-  color: #ccc;
+.social-link{
+  color:#aaa;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
 }
 
-.footer-social a:hover {
-  color: var(--red);
+.social-link:hover{
+  color:var(--red2);
 }
 
-/* SCROLL ANIMATION */
+/* SCROLL TOP */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity .7s ease, transform .7s ease;
+.top-btn{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:12px;
+  background:var(--red);
+  color:white;
+  font-size:19px;
+  z-index:500;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:.3s;
 }
 
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
+.top-btn.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
 }
 
-/* TOP BUTTON */
+/* ANIMATION */
 
-.top-btn {
-  position: fixed;
-  bottom: 25px;
-  right: 22px;
-  width: 45px;
-  height: 45px;
-  background: var(--red);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  font-size: 20px;
-  display: none;
-  z-index: 900;
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 900px) {
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
+@media(max-width:900px){
+  .hero-grid{
+    gap:30px;
   }
 
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .hero-image{
+    height:390px;
   }
 
-  .nav-links {
-    gap: 16px;
+  .category-grid{
+    grid-template-columns:repeat(2,1fr);
   }
 
-  .about-grid {
-    gap: 30px;
+  .menu-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .about-grid{
+    gap:35px;
   }
 }
 
-@media(max-width: 650px) {
-  .navbar {
-    height: 68px;
+@media(max-width:650px){
+  section{
+    padding:65px 0;
   }
 
-  .logo {
-    font-size: 18px;
+  .navbar{
+    height:68px;
   }
 
-  .menu-toggle {
-    display: block;
+  .logo{
+    font-size:20px;
   }
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: #101010;
-    padding: 22px;
-    flex-direction: column;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--border);
+  .menu-toggle{
+    display:block;
   }
 
-  .nav-links.open {
-    display: flex;
+  .nav-links{
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    background:#101010;
+    border-bottom:1px solid var(--border);
+    padding:20px 5%;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
   }
 
-  .nav-links a {
-    font-size: 15px;
-    padding: 5px 0;
+  .nav-links.open{
+    display:flex;
   }
 
-  .navbar > .order-btn {
-    display: none;
+  .nav-links a{
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
   }
 
-  .hero {
-    min-height: 550px;
-    background-position: 60% center;
+  .nav-order{
+    display:block;
+    text-align:center;
+    margin-top:14px;
   }
 
-  .hero-content {
-    padding: 75px 0;
+  .hero{
+    padding:120px 0 60px;
+    min-height:auto;
   }
 
-  .hero p {
-    font-size: 14px;
+  .hero-grid{
+    grid-template-columns:1fr;
+    gap:35px;
   }
 
-  .features-inner {
-    grid-template-columns: 1fr;
+  .hero h1{
+    font-size:48px;
   }
 
-  .feature {
-    justify-content: flex-start;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 18px 8px;
+  .hero-text{
+    font-size:13px;
   }
 
-  .feature:last-child {
-    border-bottom: none;
+  .hero-image{
+    height:300px;
   }
 
-  .section {
-    padding: 70px 0;
+  .hero-floating{
+    left:12px;
+    bottom:12px;
   }
 
-  .categories {
-    gap: 10px;
+  .feature-grid{
+    grid-template-columns:1fr;
   }
 
-  .category-card {
-    height: 145px;
+  .feature{
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:18px;
   }
 
-  .category-card h3 {
-    left: 13px;
-    bottom: 14px;
-    font-size: 15px;
+  .feature:last-child{
+    border-bottom:0;
   }
 
-  .menu-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
+  .category-card{
+    height:170px;
   }
 
-  .product-image {
-    height: 210px;
+  .category-info{
+    left:13px;
+    bottom:13px;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
+  .category-info h3{
+    font-size:16px;
   }
 
-  .about-image {
-    height: 270px;
+  .menu-top{
+    align-items:stretch;
   }
 
-  .about-text h2 {
-    font-size: 34px;
+  .search-box{
+    width:100%;
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
+  .filter-list{
+    gap:7px;
+    margin:23px 0;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
+  .filter-btn{
+    padding:10px 13px;
+    font-size:11px;
+  }
+
+  .menu-grid{
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+  }
+
+  .food-image-wrap{
+    height:145px;
+  }
+
+  .food-content{
+    padding:12px;
+  }
+
+  .food-content h3{
+    font-size:13px;
+  }
+
+  .food-description{
+    font-size:10px;
+    min-height:43px;
+  }
+
+  .food-bottom{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .food-price{
+    font-size:13px;
+  }
+
+  .order-small{
+    width:100%;
+    text-align:center;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .about-image{
+    height:280px;
+  }
+
+  .about-text{
+    font-size:13px;
+  }
+
+  .contact-box{
+    padding:30px 22px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .contact-actions{
+    width:100%;
+  }
+
+  .contact-actions a{
+    flex:1;
+    justify-content:center;
+  }
+
+  footer{
+    margin-top:55px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:360px){
+  .hero h1{
+    font-size:40px;
+  }
+
+  .menu-grid{
+    grid-template-columns:1fr;
+  }
+
+  .food-image-wrap{
+    height:200px;
   }
 }
 </style>
@@ -782,161 +1004,180 @@ footer {
 
 <header>
   <div class="container navbar">
-
-    <a href="#home" class="logo">
+    <a href="#" class="logo">
       <div class="logo-icon">🍕</div>
       PIZZA <span>HOUSE</span>
     </a>
 
+    <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+
     <nav class="nav-links" id="navLinks">
       <a href="#home">Bosh sahifa</a>
+      <a href="#categories">Kategoriyalar</a>
       <a href="#menu">Menyu</a>
       <a href="#about">Biz haqimizda</a>
       <a href="#contact">Aloqa</a>
+      <a href="#contact" class="nav-order">Buyurtma berish ↗</a>
     </nav>
-
-    <a class="order-btn" href="tel:+998915452630">
-      Buyurtma berish
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">
-      ☰
-    </button>
-
   </div>
 </header>
+
+<main>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content reveal">
+  <div class="container hero-grid">
 
-      <div class="hero-label">
-        Pizza House
-      </div>
+    <div class="hero-content reveal">
+      <div class="hero-label"><i></i> MAZALI LAHZALAR SHU YERDA</div>
 
       <h1>
-        Mazali ta'm,<br>
-        unutilmas <span>lahzalar.</span>
+        Har bir luqmada
+        <span>alohida ta’m.</span>
       </h1>
 
-      <p>
-        Sevimli taomlaringizni tanlang. Pizza House menyusi bilan
-        tanishing va o'zingizga yoqqan taomni buyurtma qiling.
+      <p class="hero-text">
+        Sevimli pitsangiz, mazali lavash, burger va salatlar.
+        Pizza House bilan har bir taomdan zavq oling.
       </p>
 
-      <div class="hero-buttons">
-        <a href="#menu" class="btn-primary">Menyuni ko'rish</a>
-        <a href="tel:+998915452630" class="btn-outline">Qo'ng'iroq qilish</a>
+      <div class="hero-actions">
+        <a href="#menu" class="primary-btn">Menyuni ko‘rish ↗</a>
+        <a href="#about" class="secondary-btn">Biz haqimizda</a>
       </div>
-
     </div>
+
+    <div class="hero-image-wrap reveal">
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85"
+        alt="Mazali pitsa"
+      >
+      <div class="hero-floating">
+        <strong>Pizza House</strong>
+        <small>Ta’m va sifat uyg‘unligi</small>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- FEATURES -->
 
-<section class="features">
-  <div class="container features-inner">
+<div class="container features">
+  <div class="feature-grid reveal">
 
     <div class="feature">
       <div class="feature-icon">🍕</div>
       <div>
-        <strong>Turli xil taomlar</strong>
-        <small>O'zingiz yoqtirganini tanlang</small>
+        <strong>Sevimli taomlar</strong>
+        <small>Keng va mazali menyu</small>
       </div>
     </div>
 
     <div class="feature">
-      <div class="feature-icon">⭐</div>
+      <div class="feature-icon">✨</div>
       <div>
-        <strong>Sifat va maza</strong>
-        <small>Har bir taomda alohida e'tibor</small>
+        <strong>Yuqori sifat</strong>
+        <small>Har bir taomga e’tibor</small>
       </div>
     </div>
 
     <div class="feature">
-      <div class="feature-icon">📞</div>
+      <div class="feature-icon">❤️</div>
       <div>
-        <strong>Buyurtma berish</strong>
-        <small>Biz bilan bog'laning</small>
+        <strong>Yoqimli muhit</strong>
+        <small>Har bir tashrifingiz qadrlidir</small>
       </div>
     </div>
 
   </div>
-</section>
+</div>
 
 <!-- CATEGORIES -->
 
-<section class="section" id="categories">
+<section id="categories">
   <div class="container">
 
-    <div class="section-heading reveal">
-      <small>Bizning menyu</small>
-      <h2>Taomlar bo'limi</h2>
-      <p>O'zingizga yoqqan bo'limni tanlang</p>
+    <div class="section-head reveal">
+      <div class="eyebrow">BIZNING MENYU</div>
+      <h2 class="section-title">Nimani tanlaysiz?</h2>
+      <p class="section-description">
+        O‘zingizga yoqqan kategoriyani tanlang va mazali taomlarimiz bilan tanishing.
+      </p>
     </div>
 
-    <div class="categories">
+    <div class="category-grid">
 
-      <div class="category-card reveal" onclick="selectCategory('pizza')">
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pitsalar">
-        <h3>🍕 Pitsalar</h3>
+      <div class="category-card reveal" data-category="pizza">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80" alt="Pitsa" loading="lazy">
+        <div class="category-info">
+          <h3>Pitsalar</h3>
+          <span>Mazali va to‘yimli</span>
+        </div>
       </div>
 
-      <div class="category-card reveal" onclick="selectCategory('shawarma')">
-        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80" alt="Shaurma">
-        <h3>🌯 Shaurma</h3>
+      <div class="category-card reveal" data-category="shawarma">
+        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80" alt="Lavash" loading="lazy">
+        <div class="category-info">
+          <h3>Shawarma</h3>
+          <span>Har xil ta’mlar</span>
+        </div>
       </div>
 
-      <div class="category-card reveal" onclick="selectCategory('burger')">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burgerlar">
-        <h3>🍔 Burgerlar</h3>
+      <div class="category-card reveal" data-category="burger">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burger" loading="lazy">
+        <div class="category-info">
+          <h3>Burgerlar</h3>
+          <span>To‘yimli va mazali</span>
+        </div>
       </div>
 
-      <div class="category-card reveal" onclick="selectCategory('salad')">
-        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Salatlar">
-        <h3>🥗 Salatlar</h3>
+      <div class="category-card reveal" data-category="salad">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Salat" loading="lazy">
+        <div class="category-info">
+          <h3>Salatlar</h3>
+          <span>Yengil va mazali</span>
+        </div>
       </div>
 
     </div>
-
   </div>
 </section>
 
 <!-- MENU -->
 
-<section class="section menu-area" id="menu">
+<section class="menu-section" id="menu">
   <div class="container">
 
-    <div class="section-heading reveal">
-      <small>Pizza House</small>
-      <h2>Bizning menyu</h2>
-      <p>Barcha taomlar va narxlar bilan tanishing</p>
+    <div class="menu-top reveal">
+      <div class="section-head">
+        <div class="eyebrow">TA’MNI TANLANG</div>
+        <h2 class="section-title">Bizning menyu</h2>
+        <p class="section-description">
+          Sevimli taomingizni toping va narxlari bilan tanishing.
+        </p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="text" id="searchInput" placeholder="Taom nomini qidiring...">
+      </div>
     </div>
 
-    <div class="menu-controls">
-      <button class="filter-btn active" data-category="all">Barchasi</button>
-      <button class="filter-btn" data-category="pizza">Pitsalar</button>
-      <button class="filter-btn" data-category="shawarma">Shaurma</button>
-      <button class="filter-btn" data-category="burger">Burgerlar</button>
-      <button class="filter-btn" data-category="salad">Salatlar</button>
+    <div class="filter-list reveal">
+      <button class="filter-btn active" data-filter="all">Barchasi</button>
+      <button class="filter-btn" data-filter="pizza">Pitsa</button>
+      <button class="filter-btn" data-filter="shawarma">Shawarma</button>
+      <button class="filter-btn" data-filter="burger">Burger</button>
+      <button class="filter-btn" data-filter="salad">Salat</button>
     </div>
 
-    <div class="search-box">
-      <span>⌕</span>
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Taom nomini qidirish..."
-      >
-    </div>
-
-    <div class="menu-grid" id="menuGrid"></div>
-
-    <div class="no-results" id="noResults">
-      Bu nomdagi taom topilmadi.
+    <div class="menu-grid" id="menuGrid">
+      <div class="no-results" id="noResults">
+        Bu nomdagi taom topilmadi.
+      </div>
     </div>
 
   </div>
@@ -944,33 +1185,42 @@ footer {
 
 <!-- ABOUT -->
 
-<section class="section" id="about">
+<section id="about">
   <div class="container about-grid">
 
-    <div class="about-image reveal">
+    <div class="reveal">
       <img
-        src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=85"
-        alt="Pizza House"
+        class="about-image"
+        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+        alt="Restoran muhiti"
+        loading="lazy"
       >
     </div>
 
-    <div class="about-text reveal">
-      <small>BIZ HAQIMIZDA</small>
+    <div class="reveal">
+      <div class="eyebrow">PIZZA HOUSE</div>
+      <h2 class="section-title">Biz haqimizda</h2>
 
-      <h2>Pizza House — mazali tanlov.</h2>
-
-      <p>
-        Pizza House menyusida o'zingiz yoqtirgan taomlarni
-        topishingiz mumkin. Pitsalar, shaurmalar, burgerlar
-        va salatlar — barchasi bir joyda.
+      <p class="about-text">
+        Pizza House — mazali taomlar va yoqimli muhitni birlashtirgan maskan.
+        Menyumizda pitsalar, shawarma, burgerlar va salatlar mavjud.
+        Siz uchun mazali taomlar tayyorlashga intilamiz.
       </p>
 
-      <br>
-
-      <p>
-        Menyu bilan tanishing, taomni tanlang va buyurtma
-        berish uchun biz bilan bog'laning.
-      </p>
+      <div class="about-points">
+        <div class="about-point">
+          <span class="check">✓</span>
+          Turli xil taomlar tanlovi
+        </div>
+        <div class="about-point">
+          <span class="check">✓</span>
+          Har xil didga mos menyu
+        </div>
+        <div class="about-point">
+          <span class="check">✓</span>
+          Siz uchun qulay buyurtma
+        </div>
+      </div>
     </div>
 
   </div>
@@ -978,519 +1228,441 @@ footer {
 
 <!-- CONTACT -->
 
-<section class="section contact-section" id="contact">
+<section class="contact-section" id="contact">
   <div class="container">
+    <div class="contact-box reveal">
 
-    <div class="section-heading reveal">
-      <small>Bog'lanish</small>
-      <h2>Biz bilan aloqa</h2>
-      <p>Buyurtma va murojaatlar uchun</p>
-    </div>
+      <div>
+        <div class="eyebrow">BIZ BILAN BOG‘LANING</div>
+        <h2>Buyurtma berishga tayyormisiz?</h2>
+        <p>Biz bilan bog‘laning va o‘zingiz yoqtirgan taomga buyurtma bering.</p>
+      </div>
 
-    <div class="contact-grid">
-
-      <a href="tel:+998915452630" class="contact-card reveal">
-        <div class="icon">📞</div>
-        <h3>Telefon raqam</h3>
-        <p>+998 91 545 26 30</p>
-      </a>
-
-      <a
-        href="https://www.instagram.com/pizza.houseuz/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="contact-card reveal"
-      >
-        <div class="icon">📷</div>
-        <h3>Instagram</h3>
-        <p>@pizza.houseuz</p>
-      </a>
+      <div class="contact-actions">
+        <a href="tel:+998915452630" class="primary-btn">☎ Qo‘ng‘iroq qilish</a>
+        <a href="https://www.instagram.com/pizza.houseuz/" target="_blank" rel="noopener" class="secondary-btn">Instagram ↗</a>
+      </div>
 
     </div>
-
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 
 <footer>
   <div class="container footer-inner">
-
-    <a href="#home" class="logo">
+    <a href="#" class="logo">
       <div class="logo-icon">🍕</div>
       PIZZA <span>HOUSE</span>
     </a>
 
-    <p>© 2026 Pizza House. Barcha huquqlar himoyalangan.</p>
+    <p class="footer-copy">
+      © <span id="year"></span> Pizza House. Barcha huquqlar himoyalangan.
+    </p>
 
-    <div class="footer-social">
-      <a href="https://www.instagram.com/pizza.houseuz/" target="_blank" rel="noopener noreferrer">
-        Instagram
-      </a>
-      <a href="tel:+998915452630">Telefon</a>
-    </div>
-
+    <a class="social-link" href="https://www.instagram.com/pizza.houseuz/" target="_blank" rel="noopener">
+      Instagram ↗
+    </a>
   </div>
 </footer>
 
-<button class="top-btn" id="topBtn" aria-label="Yuqoriga">↑</button>
+<button class="top-btn" id="topBtn" aria-label="Yuqoriga qaytish">↑</button>
 
 <script>
-
-/* ==================================
+/* =====================================
    MENYU MA'LUMOTLARI
-   Narxlar so'mda kiritilgan.
-================================== */
+===================================== */
 
 const products = [
 
-  /* PITSALAR */
+/* PITSALAR */
 
-  {
-    name: "Go'shtli Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 55000],
-      ["30 sm", 70000],
-      ["40 sm", 100000],
-      ["50 sm", 140000]
-    ]
-  },
+{
+ name:"Go‘shtli pitsa",
+ category:"pizza",
+ description:"Go‘shtli masalliqlar bilan tayyorlangan pitsa.",
+ price:"55 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Margarita",
+ category:"pizza",
+ description:"Pishloq va pomidor uyg‘unligi.",
+ price:"40 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Qazili pitsa",
+ category:"pizza",
+ description:"Qazili masalliqlari bilan mazali pitsa.",
+ price:"55 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Qo‘ziqorinli pitsa",
+ category:"pizza",
+ description:"Qo‘ziqorin va pishloqli pitsa.",
+ price:"50 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Assorti pitsa",
+ category:"pizza",
+ description:"Turli masalliqlar uyg‘unligidagi pitsa.",
+ price:"60 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"BBQ pitsa",
+ category:"pizza",
+ description:"BBQ uslubidagi mazali pitsa.",
+ price:"47 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Pepperoni",
+ category:"pizza",
+ description:"Pepperoni va pishloq bilan tayyorlanadi.",
+ price:"55 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Sosiskali pitsa",
+ category:"pizza",
+ description:"Sosiska va boshqa masalliqlar bilan.",
+ price:"55 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Tovuqli pitsa",
+ category:"pizza",
+ description:"Tovuq go‘shti va pishloqli pitsa.",
+ price:"55 000 so‘mdan",
+ image:"https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=700&q=80"
+},
 
-  {
-    name: "Margarita Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 40000],
-      ["30 sm", 55000],
-      ["40 sm", 65000],
-      ["50 sm", 95000]
-    ]
-  },
+/* SHAWARMA */
 
-  {
-    name: "Qazili Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 55000],
-      ["30 sm", 70000],
-      ["40 sm", 100000],
-      ["50 sm", 140000]
-    ]
-  },
+{
+ name:"Go‘shtli pita",
+ category:"shawarma",
+ description:"Go‘shtli masalliqlar bilan tayyorlangan pita.",
+ price:"30 000 – 50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Go‘shtli non",
+ category:"shawarma",
+ description:"Go‘shtli masalliqlar bilan mazali non.",
+ price:"30 000 – 50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Go‘shtli lavash",
+ category:"shawarma",
+ description:"Go‘shtli lavash va mazali qo‘shimchalar.",
+ price:"35 000 – 50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1662116765994-1e4200c43589?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Tovuqli pita",
+ category:"shawarma",
+ description:"Tovuq go‘shti bilan tayyorlangan pita.",
+ price:"25 000 – 40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Tovuqli non",
+ category:"shawarma",
+ description:"Tovuq go‘shtli mazali non.",
+ price:"25 000 – 40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Tovuqli lavash",
+ category:"shawarma",
+ description:"Tovuq go‘shti va sous bilan lavash.",
+ price:"25 000 – 40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"
+},
 
-  {
-    name: "Qo'ziqorinli Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 50000],
-      ["30 sm", 70000],
-      ["40 sm", 90000],
-      ["50 sm", 110000]
-    ]
-  },
+/* BURGERLAR */
 
-  {
-    name: "Assorti Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 60000],
-      ["30 sm", 80000],
-      ["40 sm", 100000],
-      ["50 sm", 130000]
-    ]
-  },
+{
+ name:"Big Burger",
+ category:"burger",
+ description:"Katta va to‘yimli burger.",
+ price:"48 000 so‘m",
+ image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Steak Burger",
+ category:"burger",
+ description:"Steak uslubidagi mazali burger.",
+ price:"49 000 so‘m",
+ image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Mix Burger",
+ category:"burger",
+ description:"Turli masalliqlar uyg‘unligi.",
+ price:"46 000 so‘m",
+ image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Qazili Burger",
+ category:"burger",
+ description:"Qazili masalliqlari bilan burger.",
+ price:"42 000 so‘m",
+ image:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Cheese Burger",
+ category:"burger",
+ description:"Pishloqli klassik burger.",
+ price:"38 000 so‘m",
+ image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Chicken Burger",
+ category:"burger",
+ description:"Tovuq go‘shti bilan tayyorlangan burger.",
+ price:"33 000 so‘m",
+ image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=80&sat=-20"
+},
+{
+ name:"Istanbul Burger",
+ category:"burger",
+ description:"O‘ziga xos ta’mga ega burger.",
+ price:"39 000 so‘m",
+ image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Classic Burger",
+ category:"burger",
+ description:"Klassik burger ta’mi.",
+ price:"35 000 so‘m",
+ image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"New York Burger",
+ category:"burger",
+ description:"New York uslubidagi burger.",
+ price:"37 000 so‘m",
+ image:"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Texas Burger",
+ category:"burger",
+ description:"Texas uslubidagi mazali burger.",
+ price:"36 000 so‘m",
+ image:"https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
+},
 
-  {
-    name: "BBQ Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 47000],
-      ["30 sm", 65000],
-      ["40 sm", 88000],
-      ["50 sm", 110000]
-    ]
-  },
+/* SALATLAR */
 
-  {
-    name: "Pepperoni Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 55000],
-      ["30 sm", 77000],
-      ["40 sm", 95000],
-      ["50 sm", 110000]
-    ]
-  },
-
-  {
-    name: "Sosiska(li) Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 55000],
-      ["30 sm", 77000],
-      ["40 sm", 95000],
-      ["50 sm", 110000]
-    ]
-  },
-
-  {
-    name: "Tovuqli Pizza",
-    category: "pizza",
-    image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["25 sm", 55000],
-      ["30 sm", 78000],
-      ["40 sm", 95000],
-      ["50 sm", 110000]
-    ]
-  },
-
-  /* SHAURMA */
-
-  {
-    name: "Go'shtli Pita",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 30000],
-      ["Average", 35000],
-      ["Middle", 40000],
-      ["Big", 50000]
-    ]
-  },
-
-  {
-    name: "Go'shtli Non",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 30000],
-      ["Average", 35000],
-      ["Middle", 40000],
-      ["Big", 50000]
-    ]
-  },
-
-  {
-    name: "Go'shtli Lavash",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 35000],
-      ["Average", 40000],
-      ["Middle", 45000],
-      ["Big", 50000]
-    ]
-  },
-
-  {
-    name: "Tovuqli Pita",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 25000],
-      ["Average", 30000],
-      ["Middle", 35000],
-      ["Big", 40000]
-    ]
-  },
-
-  {
-    name: "Tovuqli Non",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 25000],
-      ["Average", 30000],
-      ["Middle", 35000],
-      ["Big", 40000]
-    ]
-  },
-
-  {
-    name: "Tovuqli Lavash",
-    category: "shawarma",
-    image: "https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80",
-    prices: [
-      ["Mini", 25000],
-      ["Average", 30000],
-      ["Middle", 35000],
-      ["Big", 40000]
-    ]
-  },
-
-  /* BURGERLAR */
-
-  {
-    name: "Big Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
-    price: 48000
-  },
-
-  {
-    name: "Steak Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
-    price: 49000
-  },
-
-  {
-    name: "Mix Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
-    price: 46000
-  },
-
-  {
-    name: "Qazili Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=800&q=80",
-    price: 42000
-  },
-
-  {
-    name: "Cheese Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80",
-    price: 38000
-  },
-
-  {
-    name: "Chicken Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80",
-    price: 33000
-  },
-
-  {
-    name: "Istanbul Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
-    price: 39000
-  },
-
-  {
-    name: "Classic Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
-    price: 35000
-  },
-
-  {
-    name: "New York Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80",
-    price: 37000
-  },
-
-  {
-    name: "Texas Burger",
-    category: "burger",
-    image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=800&q=80",
-    price: 36000
-  },
-
-  /* SALATLAR */
-
-  {
-    name: "Vinegred",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 50000
-  },
-
-  {
-    name: "Grecheskiy",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Svejiy",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Majuntol",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Olivya",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 45000
-  },
-
-  {
-    name: "Qo'ziqorinli",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Asia",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Fransuskiy",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
-    price: 50000
-  },
-
-  {
-    name: "Xe",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 50000
-  },
-
-  {
-    name: "Smak",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
-    price: 35000
-  },
-
-  {
-    name: "Sezar",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=800&q=80",
-    price: 40000
-  },
-
-  {
-    name: "Mujiskiy kapriz",
-    category: "salad",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    price: 50000
-  }
+{
+ name:"Vinegred",
+ category:"salad",
+ description:"Sabzavotli vinegred salati.",
+ price:"50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Grecheskiy",
+ category:"salad",
+ description:"Yangi sabzavotlar bilan yunoncha salat.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Svejiy",
+ category:"salad",
+ description:"Yangi sabzavotlardan tayyorlangan salat.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Majuntol",
+ category:"salad",
+ description:"Maxsus salat tanlovi.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Olivya",
+ category:"salad",
+ description:"Mashhur Olivya salati.",
+ price:"45 000 so‘m",
+ image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Qo‘ziqorinli salat",
+ category:"salad",
+ description:"Qo‘ziqorinli salat.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Asia",
+ category:"salad",
+ description:"Osiyo uslubidagi salat.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Fransuskiy",
+ category:"salad",
+ description:"Fransuzcha salat.",
+ price:"50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1505576399273-565b52d4ac71?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Xe",
+ category:"salad",
+ description:"O‘ziga xos ta’mli Xe salati.",
+ price:"50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80&sat=-15"
+},
+{
+ name:"Smak",
+ category:"salad",
+ description:"Mazali va yengil salat.",
+ price:"35 000 so‘m",
+ image:"https://images.unsplash.com/photo-1512852939750-1305098529bf?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Sezar",
+ category:"salad",
+ description:"Mashhur Sezar salati.",
+ price:"40 000 so‘m",
+ image:"https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=700&q=80"
+},
+{
+ name:"Mujiskiy kapriz",
+ category:"salad",
+ description:"To‘yimli va mazali salat.",
+ price:"50 000 so‘m",
+ image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+}
 
 ];
 
-/* ==================================
+/* =====================================
    MENYUNI EKRANGA CHIQARISH
-================================== */
+===================================== */
 
 const menuGrid = document.getElementById("menuGrid");
-const noResults = document.getElementById("noResults");
 const searchInput = document.getElementById("searchInput");
+const noResults = document.getElementById("noResults");
 
-let currentCategory = "all";
+let currentFilter = "all";
 
-function formatPrice(price) {
-  return price.toLocaleString("en-US").replace(/,/g, " ") + " so'm";
-}
+const categoryNames = {
+  pizza:"Pitsa",
+  shawarma:"Shawarma",
+  burger:"Burger",
+  salad:"Salat"
+};
 
-function renderMenu() {
+function renderMenu(){
 
   const searchValue = searchInput.value
     .toLowerCase()
     .trim();
 
-  const filteredProducts = products.filter(product => {
+  const filtered = products.filter(product => {
 
     const categoryMatch =
-      currentCategory === "all" ||
-      product.category === currentCategory;
+      currentFilter === "all" ||
+      product.category === currentFilter;
 
-    const nameMatch =
+    const searchMatch =
       product.name.toLowerCase().includes(searchValue);
 
-    return categoryMatch && nameMatch;
-
+    return categoryMatch && searchMatch;
   });
 
   menuGrid.innerHTML = "";
 
-  noResults.style.display =
-    filteredProducts.length === 0 ? "block" : "none";
+  if(filtered.length === 0){
+    noResults.style.display = "block";
+    menuGrid.appendChild(noResults);
+    return;
+  }
 
-  filteredProducts.forEach((product, index) => {
+  noResults.style.display = "none";
 
-    let priceHTML = "";
-
-    if (product.prices) {
-
-      priceHTML = `
-        <div class="price-list">
-          ${product.prices.map(item => `
-            <div class="price-row">
-              <span>${item[0]}</span>
-              <strong>${formatPrice(item[1])}</strong>
-            </div>
-          `).join("")}
-        </div>
-      `;
-
-    } else {
-
-      priceHTML = `
-        <div class="single-price">
-          ${formatPrice(product.price)}
-        </div>
-      `;
-
-    }
+  filtered.forEach((product,index) => {
 
     const card = document.createElement("article");
-    card.className = "product-card reveal";
+    card.className = "food-card reveal visible";
 
     const image = document.createElement("img");
+    image.className = "food-image";
     image.src = product.image;
     image.alt = product.name;
     image.loading = "lazy";
 
-    const imageBox = document.createElement("div");
-    imageBox.className = "product-image";
-    imageBox.appendChild(image);
+    image.onerror = function(){
+      this.onerror = null;
+      this.src = "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=700&q=80";
+    };
 
-    const info = document.createElement("div");
-    info.className = "product-info";
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "food-image-wrap";
+
+    const category = document.createElement("span");
+    category.className = "food-category";
+    category.textContent = categoryNames[product.category];
+
+    imageWrap.appendChild(image);
+    imageWrap.appendChild(category);
+
+    const content = document.createElement("div");
+    content.className = "food-content";
 
     const title = document.createElement("h3");
     title.textContent = product.name;
 
-    const prices = document.createElement("div");
-    prices.innerHTML = priceHTML;
+    const description = document.createElement("p");
+    description.className = "food-description";
+    description.textContent = product.description;
 
-    info.appendChild(title);
-    info.appendChild(prices);
+    const bottom = document.createElement("div");
+    bottom.className = "food-bottom";
 
-    card.appendChild(imageBox);
-    card.appendChild(info);
+    const price = document.createElement("div");
+    price.className = "food-price";
+    price.textContent = product.price;
+
+    const order = document.createElement("a");
+    order.className = "order-small";
+    order.href = "tel:+998915452630";
+    order.textContent = "Buyurtma ↗";
+
+    bottom.appendChild(price);
+    bottom.appendChild(order);
+
+    content.appendChild(title);
+    content.appendChild(description);
+    content.appendChild(bottom);
+
+    card.appendChild(imageWrap);
+    card.appendChild(content);
 
     menuGrid.appendChild(card);
-
-    setTimeout(() => {
-      card.classList.add("show");
-    }, index * 35);
-
   });
 
 }
 
-/* FILTER */
+renderMenu();
+
+/* =====================================
+   KATEGORIYA FILTRLARI
+===================================== */
 
 document.querySelectorAll(".filter-btn").forEach(button => {
 
@@ -1501,7 +1673,7 @@ document.querySelectorAll(".filter-btn").forEach(button => {
 
     button.classList.add("active");
 
-    currentCategory = button.dataset.category;
+    currentFilter = button.dataset.filter;
 
     renderMenu();
 
@@ -1509,36 +1681,43 @@ document.querySelectorAll(".filter-btn").forEach(button => {
 
 });
 
-/* CATEGORY CARD CLICK */
+/* =====================================
+   KATEGORIYA KARTOCHKALARI
+===================================== */
 
-function selectCategory(category) {
+document.querySelectorAll(".category-card").forEach(card => {
 
-  currentCategory = category;
+  card.addEventListener("click", () => {
 
-  document.querySelectorAll(".filter-btn").forEach(button => {
+    currentFilter = card.dataset.category;
 
-    button.classList.toggle(
-      "active",
-      button.dataset.category === category
-    );
+    document.querySelectorAll(".filter-btn")
+      .forEach(btn => {
+        btn.classList.toggle(
+          "active",
+          btn.dataset.filter === currentFilter
+        );
+      });
+
+    renderMenu();
+
+    document.getElementById("menu").scrollIntoView({
+      behavior:"smooth"
+    });
 
   });
 
-  searchInput.value = "";
+});
 
-  renderMenu();
-
-  document.getElementById("menu").scrollIntoView({
-    behavior: "smooth"
-  });
-
-}
-
-/* SEARCH */
+/* =====================================
+   QIDIRUV
+===================================== */
 
 searchInput.addEventListener("input", renderMenu);
 
-/* MOBILE NAVIGATION */
+/* =====================================
+   MOBIL MENYU
+===================================== */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -1552,7 +1731,7 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
+document.querySelectorAll(".nav-links a").forEach(link => {
 
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
@@ -1561,50 +1740,59 @@ navLinks.querySelectorAll("a").forEach(link => {
 
 });
 
-/* SCROLL REVEAL */
+/* =====================================
+   SCROLL ANIMATSIYA
+===================================== */
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries => {
 
   entries.forEach(entry => {
 
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     }
 
   });
 
-}, {
-  threshold: 0.12
-});
+},{threshold:0.12});
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
+function observeReveals(){
+  document.querySelectorAll(".reveal:not(.visible)")
+    .forEach(element => observer.observe(element));
+}
 
-/* TOP BUTTON */
+observeReveals();
+
+/* =====================================
+   YUQORIGA QAYTISH
+===================================== */
 
 const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", () => {
 
-  topBtn.style.display =
-    window.scrollY > 500 ? "block" : "none";
+  if(window.scrollY > 500){
+    topBtn.classList.add("show");
+  }else{
+    topBtn.classList.remove("show");
+  }
 
 });
 
 topBtn.addEventListener("click", () => {
-
   window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+    top:0,
+    behavior:"smooth"
   });
-
 });
 
-/* INITIAL RENDER */
+/* =====================================
+   FOOTER YILI
+===================================== */
 
-renderMenu();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 </script>
 
